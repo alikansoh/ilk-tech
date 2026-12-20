@@ -40,8 +40,19 @@ const SCOTSMAN_BRAND: Brand = {
   footer: "Scotsman Ice Distribution Partner",
 };
 
+const SKOPE_BRAND: Brand = {
+  senderName: "SKOPE Enquiries",
+  label: "SKOPE Refrigeration",
+  accent: "#EC1C24",
+  source: "the SKOPE page",
+  footer: "SKOPE Commercial Refrigeration Supplier",
+};
+
 function brandFor(product: string | undefined): Brand {
-  return /^scotsman/i.test((product ?? "").trim()) ? SCOTSMAN_BRAND : TRUE_BRAND;
+  const p = (product ?? "").trim();
+  if (/^scotsman/i.test(p)) return SCOTSMAN_BRAND;
+  if (/^skope/i.test(p)) return SKOPE_BRAND;
+  return TRUE_BRAND;
 }
 const RECIPIENT_EMAIL = "info@ilktechnology.com"; // TODO: add recipient email
 
