@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { FAQS, KIND_LABEL, MODELS, type EnergyClass, type Kind, type Model, type Temp } from "./data";
 
 /* ═════════════════════════════════════════════
@@ -256,11 +256,11 @@ const SECTORS = [
 
 const ANATOMY = [
   {
-    key: "cartridge", x: 50, y: 6.5, title: "Lift-out refrigeration cartridge",
+    key: "cartridge", x: 30, y: 7, title: "Lift-out refrigeration cartridge",
     text: "All the refrigeration sits in one fully removable cartridge: on top of the uprights, at the side of undercounters and prep counters. It runs on R290 natural refrigerant for low energy use, low heat output and low noise, and lifts out for safe servicing.",
   },
   {
-    key: "controller", x: 51, y: 14, title: "SKOPE-connect controller",
+    key: "controller", x: 53, y: 14, title: "SKOPE-connect controller",
     text: "The built-in controller links to the free SKOPE-connect app, so you can set temperatures and alerts, and keep an eye on temperatures and energy use from your phone.",
   },
   {
@@ -514,6 +514,18 @@ export default function SkopeContent() {
   const fitSel = fitResults.find((r) => r.m.id === fitId)!;
 
   const venueData = VENUES.find((v) => v.key === venue) ?? VENUES[0];
+  const partIdx = Math.max(0, ANATOMY.findIndex((a) => a.key === part));
+  const anatomy = ANATOMY[partIdx];
+  const swipeX = useRef<number | null>(null);
+  const stepPart = (d: number) => setPart(ANATOMY[(partIdx + d + ANATOMY.length) % ANATOMY.length].key);
+  const onHotKey = (e: ReactKeyboardEvent, i: number) => {
+    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = (i + d + ANATOMY.length) % ANATOMY.length;
+    setPart(ANATOMY[n].key);
+    document.getElementById(`sk-hot-${n}`)?.focus();
+  };
 
   const rows = useMemo(() => {
     if (!sort) return MODELS;
@@ -858,7 +870,20 @@ export default function SkopeContent() {
             </div>
           </div>
 
-          <div className="sk-stage sk-reveal">
+          <a href="#sk-stage" className="sk-config-result" key={`r-${model.id}`}>
+            <span className="sk-config-result-img">
+              <Image src={imgHref(model)} alt="" width={model.img.w} height={model.img.h} sizes="64px" className="sk-mult" />
+            </span>
+            <span className="sk-config-result-txt">
+              <span className="sk-code">{model.code}</span>
+              <strong>{model.name}</strong>
+            </span>
+            <span className="sk-config-result-go" aria-hidden>
+              ↓
+            </span>
+          </a>
+
+          <div className="sk-stage sk-reveal" id="sk-stage">
             <div className="sk-stage-drawing" key={model.id}>
               <Elevation m={model} />
               <span className="sk-stage-depth">Depth {fmt(model.d)} mm</span>
@@ -971,38 +996,84 @@ export default function SkopeContent() {
         <div className="sk-head sk-reveal">
           <p className="sk-kicker">Inside every ReFlex</p>
           <h2 className="sk-h2">Engineered for the back of house</h2>
-          <p className="sk-lede">Tap a point on the cabinet to see what’s built into every model in the range.</p>
+          <p className="sk-lede">Tap a numbered point on the cabinet to see what’s built into every model in the range.</p>
         </div>
         <div className="sk-anat-grid sk-reveal">
           <div className="sk-anat-figure">
             <div className="sk-anat-img">
-              <Image src="/skope/rf7-upr-1-sd.jpg" alt="SKOPE RF7.UPR.1.SD upright fridge" width={410} height={1064} sizes="300px" className="sk-mult" />
+              <Image src="/skope/rf7-upr-1-sd.jpg" alt="SKOPE RF7.UPR.1.SD upright fridge" width={410} height={1064} sizes="(max-width: 900px) 140px, 220px" className="sk-mult" />
               {ANATOMY.map((a, i) => (
                 <button
                   key={a.key}
-                  className={`sk-hot${part === a.key ? " is-on" : ""}`}
+                  id={`sk-hot-${i}`}
+                  className={`sk-hot${partIdx === i ? " is-on" : ""}`}
                   style={{ left: `${a.x}%`, top: `${a.y}%` }}
                   onClick={() => setPart(a.key)}
-                  aria-label={a.title}
-                  aria-pressed={part === a.key}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setPart(a.key)}
+                  onKeyDown={(e) => onHotKey(e, i)}
+                  aria-label={`${i + 1}. ${a.title}`}
+                  aria-pressed={partIdx === i}
                 >
                   {i + 1}
                 </button>
               ))}
             </div>
           </div>
+
+          {/* phones and tablets: the explanation sits right beside the cabinet */}
+          <div
+            className="sk-anat-detail"
+            aria-live="polite"
+            onPointerDown={(e) => (swipeX.current = e.clientX)}
+            onPointerUp={(e) => {
+              if (swipeX.current === null) return;
+              const dx = e.clientX - swipeX.current;
+              swipeX.current = null;
+              if (Math.abs(dx) > 40) stepPart(dx < 0 ? 1 : -1);
+            }}
+          >
+            <p className="sk-anat-count">
+              <span>{String(partIdx + 1).padStart(2, "0")}</span> / {String(ANATOMY.length).padStart(2, "0")}
+            </p>
+            <div className="sk-anat-detail-body" key={anatomy.key}>
+              <strong>{anatomy.title}</strong>
+              <p>{anatomy.text}</p>
+            </div>
+            <div className="sk-anat-nav">
+              <button onClick={() => stepPart(-1)} aria-label="Previous feature">
+                ‹
+              </button>
+              <div className="sk-anat-dots">
+                {ANATOMY.map((a, i) => (
+                  <button
+                    key={a.key}
+                    className={partIdx === i ? "is-on" : undefined}
+                    onClick={() => setPart(a.key)}
+                    aria-label={`Show ${a.title}`}
+                  />
+                ))}
+              </div>
+              <button onClick={() => stepPart(1)} aria-label="Next feature">
+                ›
+              </button>
+            </div>
+          </div>
+
+          {/* desktop: full list; hover a point on the cabinet or click an item */}
           <div className="sk-anat-list">
             {ANATOMY.map((a, i) => (
               <button
                 key={a.key}
-                className={`sk-anat-item${part === a.key ? " is-on" : ""}`}
+                className={`sk-anat-item${partIdx === i ? " is-on" : ""}`}
                 onClick={() => setPart(a.key)}
-                aria-expanded={part === a.key}
+                aria-expanded={partIdx === i}
               >
                 <span className="sk-anat-n">{String(i + 1).padStart(2, "0")}</span>
                 <span className="sk-anat-body">
                   <strong>{a.title}</strong>
-                  {part === a.key && <span className="sk-anat-text">{a.text}</span>}
+                  <span className="sk-anat-text">
+                    <span>{a.text}</span>
+                  </span>
                 </span>
               </button>
             ))}
@@ -1596,23 +1667,72 @@ section[id] { scroll-margin-top: calc(var(--sk-top, 130px) + 72px); }
 
 /* ── anatomy ── */
 .sk-anat { padding-top: 40px; padding-bottom: 104px; }
-.sk-anat-grid { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 900px) { .sk-anat-grid { grid-template-columns: .8fr 1.2fr; gap: 64px; } }
-.sk-anat-figure { display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 55%, #fff, var(--steel)); border-radius: 22px; padding: 36px 20px; }
-.sk-anat-img { position: relative; width: min(200px, 52vw); }
-.sk-anat-img img { width: 100%; height: auto; display: block; }
-.sk-hot { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); color: #fff !important; font-size: 12px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(21,23,28,.3); transition: background .2s, transform .2s; }
-.sk-hot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--red); opacity: 0; }
-.sk-hot.is-on { background: var(--red); transform: translate(-50%, -50%) scale(1.12); }
+.sk-anat-grid { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+@media (min-width: 400px) { .sk-anat-grid { grid-template-columns: 134px minmax(0, 1fr); gap: 12px; } }
+@media (min-width: 560px) { .sk-anat-grid { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; } }
+@media (min-width: 900px) { .sk-anat-grid { grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; } }
+.sk-anat-figure { display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 55%, #fff, var(--steel)); border-radius: 16px; padding: 18px 6px; }
+@media (min-width: 900px) { .sk-anat-figure { border-radius: 22px; padding: 36px 20px; } }
+.sk-anat-img { position: relative; width: 90px; }
+@media (min-width: 400px) { .sk-anat-img { width: 108px; } }
+@media (min-width: 560px) { .sk-anat-img { width: 150px; } }
+@media (min-width: 900px) { .sk-anat-img { width: 200px; } }
+.sk-anat-img img { width: 100%; height: auto; display: block; pointer-events: none; user-select: none; }
+.sk-hot { position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(21,23,28,.3); transition: background .2s, transform .25s cubic-bezier(.2,.7,.2,1); }
+.sk-hot::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.sk-hot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--red); opacity: 0; pointer-events: none; }
+@media (min-width: 900px) { .sk-hot { width: 28px; height: 28px; font-size: 12px; } }
+.sk-hot:hover { background: #2C3038; }
+.sk-hot.is-on { background: var(--red); transform: translate(-50%, -50%) scale(1.15); z-index: 2; }
 .sk-hot.is-on::after { animation: sk-ping 1.8s ease-out infinite; }
-.sk-anat-list { display: grid; gap: 8px; }
-.sk-anat-item { display: flex; gap: 16px; text-align: left; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.sk-hot:active { transform: translate(-50%, -50%) scale(.9); }
+
+.sk-anat-detail { display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: 16px; padding: 14px 14px 10px; box-shadow: 0 18px 40px rgba(21,23,28,.08); touch-action: pan-y; user-select: none; }
+@media (min-width: 900px) { .sk-anat-detail { display: none; } }
+.sk-anat-count { margin: 0 0 10px; font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--muted); }
+.sk-anat-count span { color: var(--red); font-size: 14px; font-weight: 700; }
+.sk-anat-detail-body { flex: 1; animation: sk-slide .35s both cubic-bezier(.2,.7,.2,1); }
+.sk-anat-detail-body strong { display: block; font-size: 15.5px; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 8px; }
+.sk-anat-detail-body p { margin: 0; font-size: 13.5px; line-height: 1.55; color: #3E444D; overflow-wrap: break-word; }
+@media (min-width: 560px) { .sk-anat-detail { padding: 22px 22px 14px; } .sk-anat-detail-body strong { font-size: 18px; } .sk-anat-detail-body p { font-size: 15px; } }
+.sk-anat-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sk-anat-nav > button { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 22px; line-height: 1; display: grid; place-items: center; padding: 0 0 3px; transition: background .15s, border-color .15s, transform .15s; }
+.sk-anat-nav > button:hover { border-color: var(--ink); }
+.sk-anat-dots { display: none; gap: 2px; }
+@media (min-width: 560px) { .sk-anat-dots { display: flex; } }
+.sk-anat-dots button { width: 18px; height: 28px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.sk-anat-dots button::after { content: ""; width: 7px; height: 7px; border-radius: 4px; background: rgba(21,23,28,.2); transition: width .25s, background .25s; }
+.sk-anat-dots button.is-on::after { width: 16px; background: var(--red); }
+
+.sk-anat-list { display: none; }
+@media (min-width: 900px) { .sk-anat-list { display: grid; gap: 8px; } }
+.sk-anat-item { display: flex; gap: 16px; text-align: left; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: #fff; transition: border-color .2s, box-shadow .2s, background .2s; }
 .sk-anat-item:hover { border-color: rgba(21,23,28,.25); }
 .sk-anat-item.is-on { border-color: var(--red); box-shadow: 0 14px 34px rgba(21,23,28,.07); }
 .sk-anat-n { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--red); padding-top: 3px; }
-.sk-anat-body { display: grid; gap: 6px; }
+.sk-anat-body { display: grid; }
 .sk-anat-body strong { font-size: 16px; letter-spacing: -0.01em; }
-.sk-anat-text { font-size: 14.5px; line-height: 1.65; color: #3E444D; animation: sk-fade .4s both; }
+/* smooth open/close without layout jumps */
+.sk-anat-text { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.2,.7,.2,1); }
+.sk-anat-text > span { overflow: hidden; font-size: 14.5px; line-height: 1.65; color: #3E444D; opacity: 0; transition: opacity .3s, padding .35s; }
+.sk-anat-item.is-on .sk-anat-text { grid-template-rows: 1fr; }
+.sk-anat-item.is-on .sk-anat-text > span { opacity: 1; padding-top: 6px; }
+
+/* configurator: live result bar on phones and tablets */
+.sk-config-result { display: flex; align-items: center; gap: 12px; margin: -8px 0 16px; padding: 10px 14px 10px 10px; border-radius: 14px; background: var(--ink); color: #fff; text-decoration: none; animation: sk-pop .35s both cubic-bezier(.2,.7,.2,1); }
+@media (min-width: 1024px) { .sk-config-result { display: none; } }
+.sk-config-result-img { width: 52px; height: 52px; flex-shrink: 0; display: grid; place-items: center; background: #fff; border-radius: 10px; }
+.sk-config-result-img img { max-width: 44px; max-height: 44px; width: auto; height: auto; }
+.sk-config-result-txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.sk-config-result-txt .sk-code { color: #ff7a7f; }
+.sk-config-result-txt strong { font-size: 14.5px; line-height: 1.25; }
+.sk-config-result-go { width: 32px; height: 32px; border-radius: 50%; background: var(--red); display: grid; place-items: center; font-weight: 800; flex-shrink: 0; }
+#sk-stage { scroll-margin-top: calc(var(--sk-top, 130px) + 66px); }
+
+/* press feedback everywhere */
+.sk-root :where(button, a) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sk-btn:active, .sk-format:active, .sk-seg button:active:not(:disabled), .sk-rail-item:active, .sk-presets button:active, .sk-fit-list button:active, .sk-venue-tabs button:active, .sk-pick:active, .sk-anat-item:active, .sk-anat-nav > button:active, .sk-doc:active, .sk-subnav-cta:active, .sk-faq-item button:active, .sk-config-result:active { transform: scale(.97); transition-duration: .08s; }
+.sk-anat-nav > button:active { background: var(--steel); }
 
 /* ── connect ── */
 .sk-connect { position: relative; overflow: hidden; background: var(--graphite); color: #fff; padding: 104px 0; isolation: isolate; }
@@ -1784,6 +1904,7 @@ section[id] { scroll-margin-top: calc(var(--sk-top, 130px) + 72px); }
 @keyframes sk-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes sk-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes sk-blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes sk-slide { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 @keyframes sk-ping { 0% { opacity: .8; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.6); } }
 
 @media (prefers-reduced-motion: reduce) {
