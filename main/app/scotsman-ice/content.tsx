@@ -171,20 +171,22 @@ interface Machine {
   energy: number;
   cube: string;
   features: string[];
+  specKb: number; // spec sheet at /scotsman/specs/<id>-spec-sheet.pdf
 }
 
 const MACHINES: Machine[] = [
-  { id: "ec-47", model: "EC 47", series: "EC Series", type: "gourmet", img: "/scotsman/ec-47.jpg", w: 234, h: 320, prod: 25, prodNote: "27 kg water-cooled", bin: 9, dims: "386 × 600 × 645", energy: 5.8, cube: "Medium gourmet", features: ["R290 EcoX", "XSafe", "PWD pump"] },
-  { id: "ec-57", model: "EC 57", series: "EC Series", type: "gourmet", img: "/scotsman/ec-57.jpg", w: 214, h: 320, prod: 33, prodNote: "34 kg water-cooled", bin: 12, dims: "386 × 600 × 695", energy: 6.6, cube: "Medium · Small on request", features: ["R290 EcoX", "XSafe", "PWD pump"] },
-  { id: "ec-87", model: "EC 87", series: "EC Series", type: "gourmet", img: "/scotsman/ec-87.jpg", w: 225, h: 320, prod: 44, bin: 19, dims: "531 × 600 × 825", energy: 10.8, cube: "Medium · Small on request", features: ["R290 EcoX", "XSafe", "PWD pump"] },
-  { id: "ec-107", model: "EC 107", series: "EC Series", type: "gourmet", img: "/scotsman/ec-107.jpg", w: 211, h: 320, prod: 53, prodNote: "54 kg water-cooled", bin: 23, dims: "531 × 600 × 840", energy: 11.0, cube: "Medium · Large on request", features: ["R290 EcoX", "XSafe", "PWD pump"] },
-  { id: "ec-127", model: "EC 127", series: "EC Series", type: "gourmet", img: "/scotsman/ec-127.jpg", w: 240, h: 312, prod: 70, prodNote: "75 kg water-cooled", bin: 39, dims: "680 × 600 × 920", energy: 11.0, cube: "Medium · Large on request", features: ["R290 EcoX", "XSafe", "PWD pump"] },
-  { id: "ac-177", model: "AC 177", series: "AC Series", type: "gourmet", img: "/scotsman/ac-177.jpg", w: 239, h: 320, prod: 83, prodNote: "80 kg water-cooled", bin: 48, dims: "680 × 600 × 990", energy: 13.0, cube: "Medium · Large on request", features: ["R290 EcoX", "Air or water"] },
-  { id: "nu-157", model: "NU 157", series: "NU Series", type: "dice", img: "/scotsman/nu-157.jpg", w: 240, h: 264, prod: 89, bin: 20, dims: "600 × 610 × 770", energy: 8.9, cube: "Dice · Half dice or Large on request", features: ["R290 EcoX", "XSafe"] },
-  { id: "afc-137", model: "AFC 137", series: "AFC Series", type: "cubelet", img: "/scotsman/afc-137.jpg", w: 270, h: 240, prod: 157, bin: 40, dims: "950 × 605 × 872", energy: 14.4, cube: "Cubelet", features: ["R290 EcoX", "XSafe"] },
-  { id: "af-107", model: "AF 107", series: "AF Series", type: "flake", img: "/scotsman/af-107.png", w: 205, h: 320, prod: 130, dims: "592 × 622 × 997", energy: 9.0, cube: "Flake", features: ["R290 EcoX", "XSafe"] },
-  { id: "ef-107", model: "EF 107", series: "EF Series", type: "flake", img: "/scotsman/ef-107.png", w: 205, h: 320, prod: 130, dims: "592 × 622 × 997", energy: 9.0, cube: "Flake", features: ["R290 EcoX", "XSafe", "PWD pump"] },
-  { id: "ef-157", model: "EF 157", series: "EF Series", type: "flake", img: "/scotsman/ef-157.jpg", w: 242, h: 240, prod: 190, dims: "950 × 605 × 1000", energy: 13.0, cube: "Flake", features: ["R290 EcoX", "XSafe", "PWD pump"] },
+  { id: "ec-47", model: "EC 47", series: "EC Series", type: "gourmet", img: "/scotsman/ec-47.jpg", w: 234, h: 320, prod: 25, prodNote: "27 kg water-cooled", bin: 9, dims: "386 × 600 × 645", energy: 5.8, cube: "Medium gourmet", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 440 },
+  { id: "ec-57", model: "EC 57", series: "EC Series", type: "gourmet", img: "/scotsman/ec-57.jpg", w: 214, h: 320, prod: 33, prodNote: "34 kg water-cooled", bin: 12, dims: "386 × 600 × 695", energy: 6.6, cube: "Medium · Small on request", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 381 },
+  { id: "ec-87", model: "EC 87", series: "EC Series", type: "gourmet", img: "/scotsman/ec-87.jpg", w: 225, h: 320, prod: 44, bin: 19, dims: "531 × 600 × 825", energy: 10.8, cube: "Medium · Small on request", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 411 },
+  { id: "ec-107", model: "EC 107", series: "EC Series", type: "gourmet", img: "/scotsman/ec-107.jpg", w: 211, h: 320, prod: 53, prodNote: "54 kg water-cooled", bin: 23, dims: "531 × 600 × 840", energy: 11.0, cube: "Medium · Large on request", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 503 },
+  { id: "ec-127", model: "EC 127", series: "EC Series", type: "gourmet", img: "/scotsman/ec-127.jpg", w: 240, h: 312, prod: 70, prodNote: "75 kg water-cooled", bin: 39, dims: "680 × 600 × 920", energy: 11.0, cube: "Medium · Large on request", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 358 },
+  { id: "ac-177", model: "AC 177", series: "AC Series", type: "gourmet", img: "/scotsman/ac-177.jpg", w: 239, h: 320, prod: 83, prodNote: "80 kg water-cooled", bin: 48, dims: "680 × 600 × 990", energy: 13.0, cube: "Medium · Large on request", features: ["R290 EcoX", "Air or water"], specKb: 346 },
+  { id: "nu-157", model: "NU 157", series: "NU Series", type: "dice", img: "/scotsman/nu-157.jpg", w: 240, h: 264, prod: 89, bin: 20, dims: "600 × 610 × 770", energy: 8.9, cube: "Dice · Half dice or Large on request", features: ["R290 EcoX", "XSafe"], specKb: 302 },
+  { id: "afc-137", model: "AFC 137", series: "AFC Series", type: "cubelet", img: "/scotsman/afc-137.jpg", w: 270, h: 240, prod: 157, bin: 40, dims: "950 × 605 × 872", energy: 14.4, cube: "Cubelet", features: ["R290 EcoX", "XSafe"], specKb: 373 },
+  { id: "af-107", model: "AF 107", series: "AF Series", type: "flake", img: "/scotsman/af-107.png", w: 205, h: 320, prod: 130, dims: "592 × 622 × 997", energy: 9.0, cube: "Flake", features: ["R290 EcoX", "XSafe"], specKb: 379 },
+  { id: "ef-107", model: "EF 107", series: "EF Series", type: "flake", img: "/scotsman/ef-107.png", w: 205, h: 320, prod: 130, dims: "592 × 622 × 997", energy: 9.0, cube: "Flake", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 425 },
+  { id: "ef-127", model: "EF 127", series: "EF Series", type: "flake", img: "/scotsman/ef-127.jpg", w: 570, h: 570, prod: 122, bin: 40, dims: "950 × 605 × 789", energy: 11.0, cube: "Flake", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 601 },
+  { id: "ef-157", model: "EF 157", series: "EF Series", type: "flake", img: "/scotsman/ef-157.jpg", w: 242, h: 240, prod: 190, dims: "950 × 605 × 1000", energy: 13.0, cube: "Flake", features: ["R290 EcoX", "XSafe", "PWD pump"], specKb: 372 },
 ];
 
 const RANGE_FILTERS: { key: "all" | IceKey; label: string }[] = [
@@ -515,6 +517,299 @@ function IceArt({ type }: { type: IceKey }) {
   );
 }
 
+/* ═════════════════════════════════════════════
+   THE GLASS: every ice type in one drink
+   viewBox 800 × 620; the glass sits in the middle (x 240–560),
+   with label gutters either side for the callouts.
+═════════════════════════════════════════════ */
+const GLASS_X = 140; // glass group offset inside the viewBox
+const VB = { x: 92, y: 34, w: 616, h: 566 }; // cropped viewBox around the glass
+const LABEL_W = 128; // label gutter width (viewBox units) on each side
+const vbPct = (v: number, start: number, size: number) => r1(((v - start) / size) * 100);
+
+const GLASS_BOKEH = (() => {
+  const rnd = mulberry32(51);
+  return Array.from({ length: 16 }, () => ({
+    x: r1(VB.x + rnd() * VB.w),
+    y: r1(VB.y + rnd() * 330),
+    r: r1(10 + rnd() * 34),
+    o: r1(0.12 + rnd() * 0.3),
+  }));
+})();
+
+/** Top of the flake mound at a given x (glass coordinates). */
+const moundTop = (x: number) => 252 - 58 * Math.max(0, 1 - ((x - 260) / 150) ** 2);
+
+const GLASS_FLAKES = (() => {
+  const rnd = mulberry32(314);
+  return Array.from({ length: 58 }, () => {
+    const cx = 122 + rnd() * 276;
+    const top = moundTop(cx);
+    const cy = top + 6 + rnd() * (262 - top);
+    const n = 4 + Math.floor(rnd() * 3);
+    const pts = Array.from({ length: n }, (_, j) => {
+      const a = (j / n) * Math.PI * 2 + rnd() * 0.6;
+      const rr = 7 + rnd() * 8;
+      return `${r1(cx + Math.cos(a) * rr)},${r1(cy + Math.sin(a) * rr * 0.7)}`;
+    }).join(" ");
+    return { pts, cy, shade: rnd() };
+  }).sort((a, b) => a.cy - b.cy);
+})();
+
+const GLASS_SCALE = (() => {
+  const rnd = mulberry32(77);
+  return Array.from({ length: 9 }, () => {
+    const x = 175 + rnd() * 170;
+    return { x: r1(x), y: r1(moundTop(x + 15) - 2 + rnd() * 8), w: r1(26 + rnd() * 16), rot: r1((rnd() - 0.5) * 70), shade: rnd() };
+  });
+})();
+
+const GLASS_NUGGETS = (() => {
+  const rnd = mulberry32(12);
+  return Array.from({ length: 8 }, () => ({
+    cx: r1(300 + (rnd() - 0.5) * 70),
+    cy: r1(388 + (rnd() - 0.5) * 50),
+    r: r1(8.5 + rnd() * 3.5),
+    h: r1(12 + rnd() * 9),
+    rot: r1((rnd() - 0.5) * 160),
+  })).sort((a, b) => a.cy - b.cy);
+})();
+
+const GLASS_CUBELETS = (() => {
+  const rnd = mulberry32(8);
+  return Array.from({ length: 7 }, () => ({
+    cx: r1(358 + (rnd() - 0.5) * 50),
+    cy: r1(328 + (rnd() - 0.5) * 40),
+    s: r1(11 + rnd() * 3),
+  })).sort((a, b) => a.cy - b.cy);
+})();
+
+const GLASS_BUBBLES = (() => {
+  const rnd = mulberry32(3);
+  return Array.from({ length: 14 }, () => ({
+    x: r1(130 + rnd() * 260),
+    y: r1(440 + rnd() * 70),
+    r: r1(1.4 + rnd() * 2.2),
+    delay: r1(rnd() * 6),
+    dur: r1(4 + rnd() * 3),
+  }));
+})();
+
+/** Callouts: point on the ice (viewBox coords) and which side the label sits. */
+const GLASS_LABELS: { key: IceKey; label: string; x: number; y: number; side: "l" | "r" }[] = [
+  { key: "flake", label: "Flake", x: GLASS_X + 150, y: 222, side: "l" },
+  { key: "dice", label: "Dice", x: GLASS_X + 182, y: 352, side: "l" },
+  { key: "gourmet", label: "Super Cube", x: GLASS_X + 182, y: 468, side: "l" },
+  { key: "scale", label: "Scale", x: GLASS_X + 318, y: 200, side: "r" },
+  { key: "cubelet", label: "Cubelet", x: GLASS_X + 362, y: 330, side: "r" },
+  { key: "nugget", label: "Nugget", x: GLASS_X + 318, y: 392, side: "r" },
+  { key: "gourmet", label: "Square Gourmet", x: GLASS_X + 352, y: 450, side: "r" },
+];
+
+function IceGlass({ onPick }: { onPick: (k: IceKey) => void }) {
+  const [focus, setFocus] = useState<IceKey | null>(null);
+  const id = "gl";
+
+  return (
+    <figure className="sc-glass" data-focus={focus ?? undefined}>
+      <svg viewBox={`${VB.x} ${VB.y} ${VB.w} ${VB.h}`} role="img" aria-label="A glass holding all six Scotsman ice types: Super Cube and square gourmet, dice, cubelet, nugget, flake and scale ice">
+        <IceDefs id={id} />
+        <defs>
+          <clipPath id="gl-inside">
+            <path d="M104,72 L128,520 A132,15 0 0 0 392,520 L416,72 Z" />
+          </clipPath>
+          <clipPath id="gl-liquid">
+            <rect x="0" y="252" width="520" height="300" />
+          </clipPath>
+          <linearGradient id="gl-amber" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#FFC25A" stopOpacity="0.78" />
+            <stop offset="0.5" stopColor="#E3841F" stopOpacity="0.86" />
+            <stop offset="1" stopColor="#9E4A0C" stopOpacity="0.94" />
+          </linearGradient>
+          <linearGradient id="gl-wall" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+            <stop offset="0.12" stopColor="#ffffff" stopOpacity="0.08" />
+            <stop offset="0.85" stopColor="#ffffff" stopOpacity="0.05" />
+            <stop offset="1" stopColor="#ffffff" stopOpacity="0.45" />
+          </linearGradient>
+          <linearGradient id="gl-base" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0.75" />
+            <stop offset="1" stopColor="#cfe8f6" stopOpacity="0.55" />
+          </linearGradient>
+          <radialGradient id="gl-bokeh" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#FFC56E" stopOpacity="1" />
+            <stop offset="0.6" stopColor="#F0A040" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#F0A040" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="gl-warm" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#F6B04A" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#F6B04A" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* warm bar lights behind the glass */}
+        {GLASS_BOKEH.map((b, i) => (
+          <circle key={i} cx={b.x} cy={b.y} r={b.r} fill="url(#gl-bokeh)" opacity={b.o} />
+        ))}
+        {/* bar top + warm glow + shadow below the glass */}
+        <line x1={VB.x} y1="548" x2={VB.x + VB.w} y2="548" stroke="#F0A040" strokeOpacity="0.18" />
+        <ellipse cx="400" cy="562" rx="260" ry="34" fill="url(#gl-warm)" />
+        <ellipse cx="400" cy="560" rx="150" ry="10" fill="#000" opacity="0.35" />
+
+        <g transform={`translate(${GLASS_X} 0)`}>
+          {/* back wall tint */}
+          <path d="M104,72 L128,520 A132,15 0 0 0 392,520 L416,72 Z" fill="#cfe6f5" opacity="0.10" />
+
+          <g clipPath="url(#gl-inside)">
+            {/* liquid body */}
+            <rect x="0" y="252" width="520" height="300" fill="url(#gl-amber)" />
+
+            {/* submerged ice: back to front */}
+            <g className="gl-g gl-gourmet">
+              <Thimble id={id} cx={185} by={505} r={50} h={72} />
+              <g transform="rotate(-12 300 470)">
+                <Thimble id={id} cx={300} by={500} r={40} h={58} />
+              </g>
+              <g transform="rotate(-8 352 440)">
+                <IsoBox id={id} cx={352} cy={422} s={30} h={36} />
+              </g>
+            </g>
+            <g className="gl-g gl-nugget">
+              {GLASS_NUGGETS.map((n, i) => (
+                <Cylinder key={i} id={id} cx={n.cx} cy={n.cy} r={n.r} h={n.h} rot={n.rot} />
+              ))}
+            </g>
+            <g className="gl-g gl-dice">
+              <IsoBox id={id} cx={165} cy={345} s={30} h={34} />
+              <IsoBox id={id} cx={228} cy={360} s={30} h={34} />
+              <IsoBox id={id} cx={196} cy={308} s={30} h={34} />
+            </g>
+            <g className="gl-g gl-cubelet">
+              {GLASS_CUBELETS.map((c, i) => (
+                <IsoBox key={i} id={id} cx={c.cx} cy={c.cy} s={c.s} h={7} k={0.62} />
+              ))}
+            </g>
+
+            {/* liquid wash over the submerged ice */}
+            <rect x="0" y="252" width="520" height="300" fill="#E3841F" opacity="0.10" />
+
+            {/* rising bubbles */}
+            <g clipPath="url(#gl-liquid)">
+              {GLASS_BUBBLES.map((b, i) => (
+                <circle
+                  key={i}
+                  className="gl-bubble"
+                  cx={b.x}
+                  cy={b.y}
+                  r={b.r}
+                  style={{ animationDelay: `${b.delay}s`, animationDuration: `${b.dur}s` }}
+                />
+              ))}
+            </g>
+
+            {/* surface */}
+            <ellipse cx="260" cy="252" rx="147" ry="15" fill="#FFD48A" opacity="0.75" />
+
+            {/* floating flake mound + scale ice on top */}
+            <g className="gl-float">
+              <g className="gl-g gl-flake">
+                {GLASS_FLAKES.map((f, i) => (
+                  <polygon
+                    key={i}
+                    points={f.pts}
+                    fill={f.shade > 0.35 ? `url(#${id}-top)` : `url(#${id}-left)`}
+                    stroke="#fff"
+                    strokeOpacity="0.9"
+                    strokeWidth="1"
+                    strokeLinejoin="round"
+                  />
+                ))}
+              </g>
+              <g className="gl-g gl-scale">
+                {GLASS_SCALE.map((p, i) => (
+                  <g key={i} transform={`rotate(${p.rot} ${p.x} ${p.y})`}>
+                    <path
+                      d={`M${p.x},${p.y} q${r1(p.w / 2)},-9 ${p.w},-2 l-3,7 q${r1(-p.w / 2)},-7 ${r1(-p.w + 3)},1 Z`}
+                      fill={p.shade > 0.5 ? `url(#${id}-top)` : `url(#${id}-right)`}
+                      stroke="#fff"
+                      strokeOpacity="0.95"
+                      strokeWidth="1"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+                ))}
+              </g>
+            </g>
+          </g>
+
+          {/* glass: walls, cut-crystal base, rim, highlights */}
+          <path d="M100,70 L125,555 A135,16 0 0 0 395,555 L420,70" fill="url(#gl-wall)" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="2" />
+          <path d="M128,520 A132,15 0 0 0 392,520 L395,555 A135,16 0 0 1 125,555 Z" fill="url(#gl-base)" />
+          <path
+            d="M140,528 L170,552 L200,530 L230,554 L260,532 L290,554 L320,530 L350,552 L380,528"
+            fill="none"
+            stroke="#ffffff"
+            strokeOpacity="0.9"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <ellipse cx="260" cy="70" rx="160" ry="20" fill="none" stroke="#ffffff" strokeOpacity="0.95" strokeWidth="2.4" />
+          <path d="M100,70 A160,20 0 0 1 420,70" fill="none" stroke="#9fb9cc" strokeOpacity="0.35" strokeWidth="1.2" />
+          <path d="M118,104 L140,500" stroke="#ffffff" strokeOpacity="0.75" strokeWidth="7" strokeLinecap="round" />
+          <path d="M133,120 L148,330" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M398,110 L382,480" stroke="#ffffff" strokeOpacity="0.5" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="402" cy="78" r="3" fill="#fff" className="gl-sparkle" />
+        </g>
+
+        {/* leader lines */}
+        <g className="gl-leaders">
+          {GLASS_LABELS.map((l, i) => (
+            <g key={i} className={`gl-lead gl-lead-${l.key}`}>
+              <line
+                x1={l.side === "l" ? VB.x + LABEL_W + 4 : l.x}
+                y1={l.y}
+                x2={l.side === "l" ? l.x : VB.x + VB.w - LABEL_W - 4}
+                y2={l.y}
+                stroke="#ffffff"
+                strokeOpacity="0.4"
+                strokeWidth="1.2"
+                strokeDasharray="3 4"
+              />
+              <circle cx={l.x} cy={l.y} r="5" fill={TYPE_COLOR[l.key]} stroke="#fff" strokeWidth="2" />
+            </g>
+          ))}
+        </g>
+      </svg>
+
+      {GLASS_LABELS.map((l, i) => (
+        <button
+          key={i}
+          type="button"
+          className={`sc-glass-label sc-glass-label-${l.side}`}
+          style={{ top: `${vbPct(l.y, VB.y, VB.h)}%`, width: `${vbPct(VB.x + LABEL_W, VB.x, VB.w)}%` }}
+          onMouseEnter={() => setFocus(l.key)}
+          onMouseLeave={() => setFocus(null)}
+          onFocus={() => setFocus(l.key)}
+          onBlur={() => setFocus(null)}
+          onClick={() => onPick(l.key)}
+        >
+          <i style={{ background: TYPE_COLOR[l.key] }} />
+          {l.label}
+        </button>
+      ))}
+
+      <figcaption className="sc-glass-chips">
+        {ICE_TYPES.map((t) => (
+          <button key={t.key} type="button" onClick={() => onPick(t.key)}>
+            <i style={{ background: TYPE_COLOR[t.key] }} />
+            {t.name}
+          </button>
+        ))}
+      </figcaption>
+    </figure>
+  );
+}
+
 /* Gourmet cube sizes, drawn to true relative scale (2.8 px per mm). */
 const GOURMET_SIZES = [
   { name: "Small", g: 8, d: 21, h: 25 },
@@ -804,6 +1099,11 @@ export default function ScotsmanIceContent() {
     return () => io.disconnect();
   }, []);
 
+  const pickIceType = (k: IceKey) => {
+    setActive(k);
+    document.getElementById("ice-types")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const showMachinesFor = (k: IceKey) => {
     if (RANGE_FILTERS.some((f) => f.key === k)) {
       setFilter(k);
@@ -943,24 +1243,29 @@ export default function ScotsmanIceContent() {
 
       {/* ─────────────── INTRO ─────────────── */}
       <section className="sc-intro sc-wrap">
-        <div className="sc-intro-q sc-reveal">
-          <p className="sc-eyebrow">What’s your ice type?</p>
-          <h2>
-            Ice is just frozen water, right?
-            <span> Wrong.</span>
-          </h2>
+        <div className="sc-intro-text">
+          <div className="sc-intro-q sc-reveal">
+            <p className="sc-eyebrow">What’s your ice type?</p>
+            <h2>
+              Ice is just frozen water, right?
+              <span> Wrong.</span>
+            </h2>
+          </div>
+          <div className="sc-intro-a sc-reveal">
+            <p>
+              You can pour any ice into a drink and chill it. But will it present the drink at its best and
+              protect its quality? Every ice type has a different shape, hardness and melt rate, and each one
+              has its own range of Scotsman machines.
+            </p>
+            <p>
+              The right ice type for your business gets the most from your ice maker. You work more efficiently
+              and run a more profitable service. As Scotsman’s distribution partner, ILK Technology helps you
+              choose it, size it and install it.
+            </p>
+          </div>
         </div>
-        <div className="sc-intro-a sc-reveal">
-          <p>
-            You can pour any ice into a drink and chill it. But will it present the drink at its best and
-            protect its quality? Every ice type has a different shape, hardness and melt rate, and each one
-            has its own range of Scotsman machines.
-          </p>
-          <p>
-            The right ice type for your business gets the most from your ice maker. You work more efficiently
-            and run a more profitable service. As Scotsman’s distribution partner, ILK Technology helps you
-            choose it, size it and install it.
-          </p>
+        <div className="sc-intro-glass sc-reveal">
+          <IceGlass onPick={pickIceType} />
         </div>
       </section>
 
@@ -1119,16 +1424,28 @@ export default function ScotsmanIceContent() {
             </p>
           </div>
           <div className="sc-exs-models">
-            {[
-              ["EXS 87", "44 kg/day", "17 kg bin"],
-              ["EXS 107", "50 kg/day", "18 kg bin"],
-              ["EXS 167", "77 kg/day", "33 kg bin"],
-            ].map(([m, p, b]) => (
-              <button key={m} className="sc-exs-model" onClick={() => setEnquiry({ name: `Scotsman ${m} Square Gourmet`, code: `Scotsman ${m}` })}>
+            {(
+              [
+                ["EXS 87", "44 kg/day", "17 kg bin", "/scotsman/specs/exs-87-spec-sheet.pdf"],
+                ["EXS 107", "50 kg/day", "18 kg bin", "/scotsman/specs/exs-107-spec-sheet.pdf"],
+                ["EXS 167", "77 kg/day", "33 kg bin", "/scotsman/specs/exs-167-spec-sheet.pdf"],
+              ] as const
+            ).map(([m, p, b, spec]) => (
+              <div key={m} className="sc-exs-model">
                 <strong>{m}</strong>
                 <span>{p}</span>
                 <em>{b}</em>
-              </button>
+                <div className="sc-exs-actions">
+                  <button type="button" onClick={() => setEnquiry({ name: `Scotsman ${m} Square Gourmet`, code: `Scotsman ${m}` })}>
+                    Enquire →
+                  </button>
+                  {spec && (
+                    <a href={spec} download aria-label={`Download the Scotsman ${m} spec sheet (PDF)`}>
+                      Spec sheet ↓
+                    </a>
+                  )}
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -1245,6 +1562,23 @@ export default function ScotsmanIceContent() {
                         ))}
                     </div>
 
+                    <a
+                      className="sc-card-spec"
+                      href={`/scotsman/specs/${m.id}-spec-sheet.pdf`}
+                      download
+                      aria-label={`Download the Scotsman ${m.model} spec sheet (PDF, ${m.specKb} KB)`}
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                        <path d="M14 3v5h5" />
+                        <path d="M12 11v6" />
+                        <path d="m9.5 14.5 2.5 2.5 2.5-2.5" />
+                      </svg>
+                      <span>
+                        Download spec sheet
+                        <em>PDF · {m.specKb} KB</em>
+                      </span>
+                    </a>
                     <button
                       className="sc-card-cta"
                       onClick={() => setEnquiry({ name: `Scotsman ${m.model}`, code: `Scotsman ${m.model}` })}
@@ -1609,8 +1943,43 @@ const CSS = `
 .sc-ticker i { font-style: normal; color: #7cc6ec; font-size: 11px; }
 
 /* intro */
-.sc-intro { display: grid; gap: 40px; padding-top: 110px; padding-bottom: 110px; }
-@media (min-width: 960px) { .sc-intro { grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: end; } }
+.sc-intro { display: grid; gap: 48px; padding-top: 110px; padding-bottom: 110px; align-items: center; }
+@media (min-width: 1024px) { .sc-intro { grid-template-columns: .9fr 1.1fr; gap: 40px; } }
+.sc-intro-a { margin-top: 30px; }
+
+/* glass illustration */
+.sc-intro-glass { border-radius: 28px; padding: 18px 10px 0; overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 30%, rgba(240,160,64,.16), transparent 70%), linear-gradient(180deg, #10172a 0%, #04132E 70%, #020a1a 100%);
+  box-shadow: 0 40px 90px rgba(4,19,46,.28); }
+.sc-glass { position: relative; margin: 0; }
+.sc-glass svg { display: block; width: 100%; height: auto; }
+.sc-glass .gl-g, .sc-glass .gl-lead { transition: opacity .3s; }
+.sc-glass[data-focus] .gl-g, .sc-glass[data-focus] .gl-lead { opacity: .22; }
+.sc-glass[data-focus="gourmet"] .gl-gourmet, .sc-glass[data-focus="gourmet"] .gl-lead-gourmet { opacity: 1; }
+.sc-glass[data-focus="dice"] .gl-dice, .sc-glass[data-focus="dice"] .gl-lead-dice { opacity: 1; }
+.sc-glass[data-focus="cubelet"] .gl-cubelet, .sc-glass[data-focus="cubelet"] .gl-lead-cubelet { opacity: 1; }
+.sc-glass[data-focus="nugget"] .gl-nugget, .sc-glass[data-focus="nugget"] .gl-lead-nugget { opacity: 1; }
+.sc-glass[data-focus="flake"] .gl-flake, .sc-glass[data-focus="flake"] .gl-lead-flake { opacity: 1; }
+.sc-glass[data-focus="scale"] .gl-scale, .sc-glass[data-focus="scale"] .gl-lead-scale { opacity: 1; }
+.gl-bubble { fill: #fff; opacity: 0; animation: sc-bubble 5s ease-in infinite; }
+.gl-float { animation: sc-bob 6s ease-in-out infinite; }
+.gl-sparkle { animation: sc-sparkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sc-glass-label { position: absolute; transform: translateY(-50%); display: flex; align-items: center; gap: 7px; padding: 6px 4px; background: none; border: 0; font: inherit; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; white-space: nowrap; transition: color .2s, transform .2s; }
+.sc-glass-label i { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.sc-glass-label-l { left: 0; justify-content: flex-start; flex-direction: row-reverse; text-align: right; }
+.sc-glass-label-r { right: 0; justify-content: flex-start; }
+.sc-glass-label:hover { color: var(--ice); }
+.sc-glass-label-l:hover { transform: translate(-3px, -50%); }
+.sc-glass-label-r:hover { transform: translate(3px, -50%); }
+.sc-glass-chips { display: none; }
+@media (max-width: 640px) {
+  .sc-glass { overflow: hidden; }
+  .sc-glass svg { width: 130%; margin-left: -15%; }
+  .sc-glass-label, .sc-glass .gl-leaders { display: none; }
+  .sc-glass-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0 18px; padding: 0 8px; }
+  .sc-glass-chips button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); font: inherit; font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer; }
+  .sc-glass-chips i { width: 8px; height: 8px; border-radius: 50%; }
+}
 .sc-intro h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; margin: 0; }
 .sc-intro h2 span { display: block; background: linear-gradient(90deg, #1C3F94, #257de0 60%, #7cc6ec); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sc-intro-a p { font-size: 16.5px; line-height: 1.8; color: var(--muted); margin: 0 0 18px; }
@@ -1692,7 +2061,13 @@ const CSS = `
 .sc-exs p { font-size: 14.5px; line-height: 1.7; color: rgba(220,236,250,.72); margin: 0; }
 .sc-exs .sc-new { background: rgba(158,216,240,.15); border: 1px solid rgba(158,216,240,.35); box-shadow: none; }
 .sc-exs-models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.sc-exs-model { display: grid; gap: 4px; text-align: left; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(158,216,240,.22); color: #fff; cursor: pointer; font: inherit; transition: background .25s, transform .25s, border-color .25s; }
+.sc-exs-model { display: grid; align-content: start; gap: 4px; text-align: left; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(158,216,240,.22); color: #fff; font: inherit; transition: background .25s, transform .25s, border-color .25s; }
+.sc-exs-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sc-exs-actions button, .sc-exs-actions a { font: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 10px; border-radius: 999px; cursor: pointer; text-decoration: none; transition: background .2s, color .2s; }
+.sc-exs-actions button { background: #fff; color: var(--night); border: 0; }
+.sc-exs-actions button:hover { background: var(--ice); }
+.sc-exs-actions a { color: var(--ice); border: 1px solid rgba(158,216,240,.4); }
+.sc-exs-actions a:hover { background: rgba(158,216,240,.15); }
 .sc-exs-model:hover { background: rgba(255,255,255,.12); transform: translateY(-3px); border-color: rgba(158,216,240,.5); }
 .sc-exs-model strong { font-family: var(--font-heading), sans-serif; font-size: 17px; font-weight: 800; }
 .sc-exs-model span { font-size: 13.5px; font-weight: 700; color: var(--ice); }
@@ -1743,7 +2118,12 @@ const CSS = `
 .sc-card-specs dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .sc-card-feats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .sc-card-feats span { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px; background: var(--frost); color: var(--blue); border: 1px solid rgba(28,63,148,.12); }
-.sc-card-cta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--night); background: transparent; color: var(--night); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all .25s; }
+.sc-card-spec { margin-top: auto; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; background: var(--frost); border: 1px dashed rgba(28,63,148,.25); color: var(--blue); text-decoration: none; transition: background .25s, border-color .25s; }
+.sc-card-spec:hover { background: #e6f1fa; border-color: var(--blue); border-style: solid; }
+.sc-card-spec svg { width: 22px; height: 22px; flex-shrink: 0; }
+.sc-card-spec span { display: flex; flex-direction: column; font-size: 13px; font-weight: 800; line-height: 1.25; }
+.sc-card-spec em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); }
+.sc-card-cta { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--night); background: transparent; color: var(--night); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all .25s; }
 .sc-card-cta:hover { background: var(--night); color: #fff; }
 .sc-card-cta span { transition: transform .25s; }
 .sc-card-cta:hover span { transform: translateX(4px); }
@@ -1881,6 +2261,9 @@ const CSS = `
 @keyframes sc-spin2d { to { transform: rotate(360deg); } }
 @keyframes sc-shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @keyframes sc-marquee { to { transform: translateX(-50%); } }
+@keyframes sc-bubble { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .75; } 85% { opacity: .5; } 100% { transform: translateY(-190px); opacity: 0; } }
+@keyframes sc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes sc-sparkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.4); } }
 
 @media (prefers-reduced-motion: reduce) {
   .sc-root *, .sc-root *::before, .sc-root *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

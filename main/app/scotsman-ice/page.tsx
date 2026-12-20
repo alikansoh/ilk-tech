@@ -77,6 +77,7 @@ export const metadata: Metadata = {
     "Scotsman AFC 137",
     "Scotsman AF 107",
     "Scotsman EF 107",
+    "Scotsman EF 127",
     "Scotsman EF 157",
     "Scotsman EXS square gourmet",
     "R290 ice machine",
@@ -131,6 +132,7 @@ const MODELS: [string, string][] = [
   ["Scotsman AFC 137", "Self-contained cubelet ice maker, 157 kg/24h, 40 kg bin."],
   ["Scotsman AF 107", "Self-contained flake ice maker, 130 kg/24h."],
   ["Scotsman EF 107", "Self-contained flake ice maker with drain pump, 130 kg/24h."],
+  ["Scotsman EF 127", "Self-contained flake ice maker with drain pump, 122 kg/24h, 40 kg bin."],
   ["Scotsman EF 157", "Self-contained flake ice maker with drain pump, 190 kg/24h."],
 ];
 
