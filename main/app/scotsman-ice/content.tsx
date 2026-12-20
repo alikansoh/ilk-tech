@@ -811,6 +811,18 @@ function IceGlass({ onPick }: { onPick: (k: IceKey) => void }) {
 }
 
 /* Gourmet cube sizes, drawn to true relative scale (2.8 px per mm). */
+const SECTORS = [
+  { name: "Cafés & Coffee Shops", img: "cafes-coffee-shops" },
+  { name: "Catering, Restaurants & Hotels", img: "catering-restaurants-hotels" },
+  { name: "Pubs, Bars & Nightclubs", img: "pubs-bars-nightclubs" },
+  { name: "QSR & Fast Food Outlets", img: "qsr-fast-food" },
+  { name: "Fisheries & Food Producers", img: "fisheries-food-producers" },
+  { name: "Hospitals, Hospices & Care Homes", img: "hospitals-care-homes" },
+  { name: "Supermarkets & Farmers Markets", img: "supermarkets-farmers-markets" },
+  { name: "Schools, Colleges & Universities", img: "schools-colleges-universities" },
+  { name: "Medical & Laboratory", img: "medical-laboratory" },
+];
+
 const GOURMET_SIZES = [
   { name: "Small", g: 8, d: 21, h: 25 },
   { name: "Medium", g: 20, d: 30, h: 34 },
@@ -1271,6 +1283,25 @@ export default function ScotsmanIceContent() {
           </p>
           <p className="sc-history-today">Today, Scotsman remains the UK’s largest ice machine distributor.</p>
         </aside>
+      </section>
+
+      {/* ─────────────── SECTORS ─────────────── */}
+      <section className="sc-sectors sc-wrap" id="sectors">
+        <div className="sc-head sc-reveal">
+          <p className="sc-eyebrow">Who relies on Scotsman</p>
+          <h2 className="sc-h2">The sectors that rely on ice</h2>
+        </div>
+        <div className="sc-sectors-grid">
+          {SECTORS.map((sec, i) => (
+            <figure key={sec.img} className="sc-sector sc-reveal" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+              <Image src={`/scotsman/sectors/${sec.img}.jpg`} alt="" width={560} height={560} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 380px" />
+              <figcaption>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {sec.name}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* ─────────────── INTRO ─────────────── */}
@@ -1993,6 +2024,18 @@ const CSS = `
 .sc-history-year { margin: 0 0 14px; font-family: var(--font-heading), sans-serif; font-size: clamp(4rem, 9vw, 6.2rem); font-weight: 800; line-height: .95; letter-spacing: -0.05em; background: linear-gradient(100deg, #ffffff 0%, #bfe7fb 45%, #7cc6ec 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sc-history-text { margin: 0 0 18px; font-size: 16px; line-height: 1.75; color: rgba(220,236,250,.82); }
 .sc-history-today { margin: 0; padding-top: 18px; border-top: 1px solid rgba(158,216,240,.2); font-size: 16px; font-weight: 700; line-height: 1.5; }
+
+/* sectors */
+.sc-sectors { padding-top: 96px; }
+.sc-sectors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 900px) { .sc-sectors-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+.sc-sector { position: relative; margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--night); box-shadow: 0 18px 44px rgba(4,19,46,.12); }
+.sc-sector img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.sc-sector:hover img { transform: scale(1.05); }
+.sc-sector::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,46,0) 45%, rgba(4,19,46,.88) 100%); pointer-events: none; }
+.sc-sector figcaption { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: grid; gap: 4px; color: #fff; font-family: var(--font-heading), sans-serif; font-size: clamp(14px, 1.7vw, 19px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.sc-sector figcaption span { font-family: var(--font-inter), sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .2em; color: var(--ice); }
+@media (max-width: 640px) { .sc-sector { border-radius: 14px; } .sc-sector figcaption { left: 12px; right: 12px; bottom: 11px; } }
 
 /* glass illustration */
 .sc-intro-glass { border-radius: 28px; padding: 18px 10px 0; overflow: hidden;
