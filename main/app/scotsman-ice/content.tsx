@@ -1241,6 +1241,38 @@ export default function ScotsmanIceContent() {
         </div>
       </div>
 
+      {/* ─────────────── ABOUT SCOTSMAN ─────────────── */}
+      <section className="sc-about sc-wrap" id="about">
+        <div className="sc-about-copy sc-reveal">
+          <p className="sc-eyebrow">About Scotsman</p>
+          <h2 className="sc-h2">Scotsman Ice Systems</h2>
+          <p className="sc-about-lead">
+            Scotsman is the world’s leading ice machine manufacturer for one reason: no other company understands
+            the vital role ice plays in so many businesses as they do.
+          </p>
+          <p>
+            From hotels, restaurants, bars, supermarkets and fast-food outlets to hospitals, laboratories, fisheries
+            and food processing facilities, Scotsman machines help keep operations running smoothly.
+          </p>
+          <p>
+            Scotsman provides a dependable supply of cubes, flake, superflake, scale, nugget and gourmet ice, from a
+            single cube to 10 tons a day. That’s why Scotsman is clearly the Ice the World Demands.
+          </p>
+        </div>
+        <aside className="sc-history sc-reveal" aria-label="Scotsman history">
+          <div className="sc-history-logo">
+            <Image src="/scotsman/scotsman-logo.jpg" alt="Scotsman" width={320} height={213} />
+          </div>
+          <p className="sc-history-kicker">Since the</p>
+          <p className="sc-history-year">1950s</p>
+          <p className="sc-history-text">
+            In the 1950s, Scotsman Ice Systems pioneered affordable, reliable ice-making machines. More than half a
+            century of research, innovation and outstanding customer service has kept them at the forefront.
+          </p>
+          <p className="sc-history-today">Today, Scotsman remains the UK’s largest ice machine distributor.</p>
+        </aside>
+      </section>
+
       {/* ─────────────── INTRO ─────────────── */}
       <section className="sc-intro sc-wrap">
         <div className="sc-intro-text">
@@ -1943,9 +1975,24 @@ const CSS = `
 .sc-ticker i { font-style: normal; color: #7cc6ec; font-size: 11px; }
 
 /* intro */
-.sc-intro { display: grid; gap: 48px; padding-top: 110px; padding-bottom: 110px; align-items: center; }
+.sc-intro { display: grid; gap: 48px; padding-top: 96px; padding-bottom: 110px; align-items: center; }
 @media (min-width: 1024px) { .sc-intro { grid-template-columns: .9fr 1.1fr; gap: 40px; } }
 .sc-intro-a { margin-top: 30px; }
+
+/* about */
+.sc-about { display: grid; gap: 40px; padding-top: 110px; align-items: center; }
+@media (min-width: 1024px) { .sc-about { grid-template-columns: 1.15fr .85fr; gap: 64px; } }
+.sc-about-copy p { font-size: 16.5px; line-height: 1.8; color: var(--muted); margin: 0 0 18px; max-width: 640px; }
+.sc-about-copy p.sc-about-lead { font-size: 19px; line-height: 1.65; color: var(--ink); font-weight: 500; }
+.sc-history { position: relative; overflow: hidden; border-radius: 28px; padding: 32px 32px 34px; color: #fff; background: radial-gradient(80% 60% at 100% 0%, rgba(158,216,240,.22), transparent 60%), linear-gradient(160deg, #0A2558 0%, #04132E 100%); box-shadow: 0 30px 70px rgba(4,19,46,.25); }
+.sc-history::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: linear-gradient(rgba(158,216,240,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(158,216,240,.06) 1px, transparent 1px); background-size: 32px 32px; }
+.sc-history > * { position: relative; z-index: 1; }
+.sc-history-logo { display: inline-flex; background: #fff; border-radius: 14px; padding: 8px 14px; margin-bottom: 26px; }
+.sc-history-logo img { height: 52px; width: auto; display: block; }
+.sc-history-kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--ice); }
+.sc-history-year { margin: 0 0 14px; font-family: var(--font-heading), sans-serif; font-size: clamp(4rem, 9vw, 6.2rem); font-weight: 800; line-height: .95; letter-spacing: -0.05em; background: linear-gradient(100deg, #ffffff 0%, #bfe7fb 45%, #7cc6ec 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sc-history-text { margin: 0 0 18px; font-size: 16px; line-height: 1.75; color: rgba(220,236,250,.82); }
+.sc-history-today { margin: 0; padding-top: 18px; border-top: 1px solid rgba(158,216,240,.2); font-size: 16px; font-weight: 700; line-height: 1.5; }
 
 /* glass illustration */
 .sc-intro-glass { border-radius: 28px; padding: 18px 10px 0; overflow: hidden;
