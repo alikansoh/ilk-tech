@@ -1294,7 +1294,9 @@ export default function ScotsmanIceContent() {
         <div className="sc-sectors-grid">
           {SECTORS.map((sec, i) => (
             <figure key={sec.img} className="sc-sector sc-reveal" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
-              <Image src={`/scotsman/sectors/${sec.img}.jpg`} alt="" width={560} height={560} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 380px" />
+              <div className="sc-sector-img">
+                <Image src={`/scotsman/sectors/${sec.img}.jpg`} alt="" width={560} height={560} sizes="(max-width: 680px) 50vw, 400px" />
+              </div>
               <figcaption>
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 {sec.name}
@@ -2025,17 +2027,20 @@ const CSS = `
 .sc-history-text { margin: 0 0 18px; font-size: 16px; line-height: 1.75; color: rgba(220,236,250,.82); }
 .sc-history-today { margin: 0; padding-top: 18px; border-top: 1px solid rgba(158,216,240,.2); font-size: 16px; font-weight: 700; line-height: 1.5; }
 
-/* sectors */
+/* sectors: one framed 3×3 box, as on the Arneg page, each image with a title bar */
 .sc-sectors { padding-top: 96px; }
-.sc-sectors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-@media (min-width: 900px) { .sc-sectors-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-.sc-sector { position: relative; margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--night); box-shadow: 0 18px 44px rgba(4,19,46,.12); }
-.sc-sector img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-.sc-sector:hover img { transform: scale(1.05); }
-.sc-sector::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,46,0) 45%, rgba(4,19,46,.88) 100%); pointer-events: none; }
-.sc-sector figcaption { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: grid; gap: 4px; color: #fff; font-family: var(--font-heading), sans-serif; font-size: clamp(14px, 1.7vw, 19px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-.sc-sector figcaption span { font-family: var(--font-inter), sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .2em; color: var(--ice); }
-@media (max-width: 640px) { .sc-sector { border-radius: 14px; } .sc-sector figcaption { left: 12px; right: 12px; bottom: 11px; } }
+.sc-sectors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: rgba(11,27,54,.14); border: 1px solid rgba(11,27,54,.14); border-radius: 8px; overflow: hidden; box-shadow: 0 24px 60px rgba(4,19,46,.10); }
+@media (max-width: 680px) { .sc-sectors-grid { grid-template-columns: repeat(2, 1fr); } }
+.sc-sector { position: relative; margin: 0; display: flex; flex-direction: column; background: #fff; overflow: hidden; }
+.sc-sector-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--night); }
+.sc-sector-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.sc-sector-img::after { content: ""; position: absolute; inset: 0; background: rgba(28,63,148,0); transition: background .3s; }
+.sc-sector:hover .sc-sector-img img { transform: scale(1.06); }
+.sc-sector:hover .sc-sector-img::after { background: rgba(28,63,148,.18); }
+.sc-sector figcaption { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 12px 18px; background: var(--night); color: #fff; font-family: var(--font-heading), sans-serif; font-size: clamp(13px, 1.35vw, 16px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; border-top: 3px solid var(--blue); transition: background .3s; }
+.sc-sector:hover figcaption { background: var(--blue); }
+.sc-sector figcaption span { flex-shrink: 0; font-family: var(--font-inter), sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--ice); }
+@media (max-width: 680px) { .sc-sector figcaption { min-height: 52px; padding: 10px 12px; gap: 8px; font-size: 13px; } .sc-sector figcaption span { font-size: 10px; } .sc-sector:last-child { grid-column: 1 / -1; } .sc-sector:last-child .sc-sector-img { aspect-ratio: 16 / 9; } }
 
 /* glass illustration */
 .sc-intro-glass { border-radius: 28px; padding: 18px 10px 0; overflow: hidden;
