@@ -48,10 +48,19 @@ const SKOPE_BRAND: Brand = {
   footer: "SKOPE Commercial Refrigeration Supplier",
 };
 
+const SOFT_SERVE_BRAND: Brand = {
+  senderName: "Soft Serve Enquiries",
+  label: "Taylor & Icetro Soft Serve",
+  accent: "#D6336C",
+  source: "the soft serve page",
+  footer: "Taylor & Icetro Soft Serve Machine Supplier",
+};
+
 function brandFor(product: string | undefined): Brand {
   const p = (product ?? "").trim();
   if (/^scotsman/i.test(p)) return SCOTSMAN_BRAND;
   if (/^skope/i.test(p)) return SKOPE_BRAND;
+  if (/^(taylor|icetro|soft serve)/i.test(p)) return SOFT_SERVE_BRAND;
   return TRUE_BRAND;
 }
 const RECIPIENT_EMAIL = "info@ilktechnology.com"; // TODO: add recipient email
