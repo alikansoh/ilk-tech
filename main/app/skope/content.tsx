@@ -117,6 +117,31 @@ function EnergyLadder({ cls }: { cls: EnergyClass | null }) {
   );
 }
 
+/** Round "3 year warranty" seal with a slowly turning text ring. */
+function WarrantySeal({ id, className }: { id: string; className?: string }) {
+  const ring = "3 YEAR WARRANTY • PARTS & LABOUR • 3 YEAR WARRANTY • PARTS & LABOUR • ";
+  return (
+    <div className={`sk-seal${className ? ` ${className}` : ""}`} role="img" aria-label="3 year warranty on parts and labour">
+      <svg viewBox="0 0 200 200" className="sk-seal-ring" aria-hidden>
+        <defs>
+          <path id={id} d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+        </defs>
+        <circle cx="100" cy="100" r="98" className="sk-seal-outer" />
+        <text className="sk-seal-text">
+          <textPath href={`#${id}`} textLength="496" lengthAdjust="spacing">
+            {ring}
+          </textPath>
+        </text>
+      </svg>
+      <div className="sk-seal-core" aria-hidden>
+        <strong>3</strong>
+        <span>Year</span>
+        <small>Warranty</small>
+      </div>
+    </div>
+  );
+}
+
 /** Scaled elevation drawing used in the configurator. Units are millimetres. */
 function Elevation({ m }: { m: Model }) {
   const M = Math.max(m.w, m.h + m.ventTop);
@@ -614,10 +639,10 @@ export default function SkopeContent() {
         <div className="sk-wrap sk-hero-grid">
           <div className="sk-hero-copy">
             <div className="sk-lockup">
-              <Image src="/skope/skope-logo.png" alt="SKOPE" width={132} height={39} loading="eager" />
+              <Image src="/skope/skope-logo.png" alt="SKOPE" width={240} height={70} loading="eager" />
               <span className="sk-lockup-div" />
               <span className="sk-lockup-text">
-                Supplied in the UK by
+                Distribution Partner
                 <strong>ILK Technology</strong>
               </span>
             </div>
@@ -697,6 +722,7 @@ export default function SkopeContent() {
               <strong>{temps.b.toFixed(1)}°C</strong>
               <span className="sk-readout-ok">● In range · 1 to 5 °C</span>
             </div>
+            <WarrantySeal id="sk-seal-hero" className="sk-seal-hero" />
             <p className="sk-hero-scale">Shown to scale · RF7.UPR.2.SD and RF8.PPZ.3.SD</p>
           </div>
         </div>
@@ -787,6 +813,38 @@ export default function SkopeContent() {
               Send an enquiry
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* ─────────────── WARRANTY ─────────────── */}
+      <section className="sk-wrap sk-warranty-wrap" id="warranty">
+        <div className="sk-warranty sk-reveal">
+          <WarrantySeal id="sk-seal-band" className="sk-seal-band" />
+          <div className="sk-warranty-copy">
+            <p className="sk-kicker sk-kicker-light">Peace of mind, as standard</p>
+            <h2>
+              3 year warranty.
+              <span> Parts and labour.</span>
+            </h2>
+            <p>
+              Every SKOPE cabinet comes with a full three-year warranty covering both parts and labour, so your kitchen
+              stays cold and your costs stay predictable.
+            </p>
+          </div>
+          <ul className="sk-warranty-points">
+            <li>
+              <strong>3</strong>
+              <span>Years of cover</span>
+            </li>
+            <li>
+              <strong>✓</strong>
+              <span>Parts included</span>
+            </li>
+            <li>
+              <strong>✓</strong>
+              <span>Labour included</span>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -933,6 +991,7 @@ export default function SkopeContent() {
                   <li key={x}>{x}</li>
                 ))}
                 <li>{model.shelves}</li>
+                <li className="sk-tick-warranty">3 year warranty, parts and labour</li>
               </ul>
 
               <div className="sk-stage-cta">
@@ -1528,11 +1587,13 @@ const CSS = `
 @media (min-width: 1024px) { .sk-hero-grid { grid-template-columns: .86fr 1.14fr; gap: 16px; } }
 .sk-hero-copy { padding-bottom: 24px; align-self: center; }
 @media (min-width: 1024px) { .sk-hero-copy { padding-bottom: 120px; } }
-.sk-lockup { display: inline-flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; box-shadow: 0 12px 30px rgba(21,23,28,.08); margin-bottom: 30px; }
-.sk-lockup img { height: 30px; width: auto; }
+.sk-lockup { display: inline-flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 24px; box-shadow: 0 12px 30px rgba(21,23,28,.08); margin-bottom: 30px; }
+.sk-lockup img { height: 66px; width: auto; }
+@media (max-width: 480px) { .sk-lockup { gap: 12px; padding: 12px 14px; } .sk-lockup img { height: 40px; } .sk-lockup-text { font-size: 9.5px; } .sk-lockup-text strong { font-size: 16px !important; } }
+.sk-lockup-text, .sk-lockup-text strong { white-space: nowrap; }
 .sk-lockup-div { width: 1px; align-self: stretch; background: var(--line); }
-.sk-lockup-text { display: grid; font-size: 11px; color: var(--muted); line-height: 1.35; }
-.sk-lockup-text strong { font-size: 14px; color: var(--ink); letter-spacing: -0.01em; }
+.sk-lockup-text { display: grid; gap: 2px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--red); line-height: 1.35; }
+.sk-lockup-text strong { font-family: var(--font-heading), sans-serif; text-transform: none; letter-spacing: -0.01em; font-size: 18px !important; font-size: 14px; color: var(--ink); letter-spacing: -0.01em; }
 .sk-hero-title { font-size: clamp(2.5rem, 5vw, 4.3rem); line-height: 1.0; letter-spacing: -0.045em; font-weight: 800; margin: 0 0 22px; color: var(--ink); }
 .sk-hero-body { font-size: 17px; line-height: 1.7; color: #3E444D; max-width: 520px; margin: 0 0 30px; }
 .sk-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -1553,6 +1614,36 @@ const CSS = `
 .sk-hero-facts li { display: grid; gap: 2px; padding-left: 14px; border-left: 2px solid var(--red); }
 .sk-hero-facts strong { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; font-family: var(--font-heading), sans-serif; }
 .sk-hero-facts span { font-size: 13px; color: #3E444D; }
+
+/* ── warranty seal ── */
+.sk-seal { position: relative; width: 150px; aspect-ratio: 1; border-radius: 50%; filter: drop-shadow(0 16px 30px rgba(181,18,26,.35)); }
+.sk-seal-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: sk-spin 26s linear infinite; }
+.sk-seal-outer { fill: var(--red); }
+.sk-seal-text { fill: #fff; font-family: var(--mono); font-size: 13.5px; font-weight: 700; letter-spacing: .5px; }
+.sk-seal-core { position: absolute; inset: 21%; border-radius: 50%; background: #fff; display: grid; place-content: center; justify-items: center; text-align: center; box-shadow: inset 0 0 0 2px rgba(236,28,36,.18), 0 0 0 3px rgba(255,255,255,.35); }
+.sk-seal-core strong { font-family: var(--font-heading), sans-serif; font-size: 2.6em; line-height: .8; font-weight: 800; color: var(--red); letter-spacing: -0.04em; }
+.sk-seal-core span { font-size: .78em; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-top: .25em; }
+.sk-seal-core small { font-size: .56em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.sk-seal-hero { position: absolute; left: 24%; top: 30%; width: 128px; font-size: 13px; transform: rotate(-8deg); animation: sk-seal-in .8s .4s both cubic-bezier(.2,.9,.3,1.3); }
+@media (max-width: 640px) { .sk-seal-hero { width: 92px; font-size: 9.5px; left: 22%; top: 48%; } }
+@keyframes sk-spin { to { transform: rotate(360deg); } }
+@keyframes sk-seal-in { from { opacity: 0; transform: rotate(-40deg) scale(.4); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+
+/* ── warranty band ── */
+.sk-warranty-wrap { padding-top: 24px; }
+.sk-warranty { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 28px; align-items: center; justify-items: start; padding: 36px 28px; border-radius: 24px; background: var(--graphite); color: #fff; }
+.sk-warranty::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 90% at 0% 50%, rgba(236,28,36,.45), transparent 70%), repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 16px); }
+@media (min-width: 900px) { .sk-warranty { grid-template-columns: auto 1fr auto; gap: 44px; padding: 40px 48px; } }
+.sk-seal-band { width: 176px; font-size: 15px; }
+.sk-warranty h2 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; }
+.sk-warranty h2 span { color: #ff6b70; }
+.sk-warranty-copy p:not(.sk-kicker) { margin: 0; max-width: 520px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.72); }
+.sk-warranty-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 900px) { .sk-warranty-points { flex-direction: column; } }
+.sk-warranty-points li { display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.sk-warranty-points strong { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--red); font-family: var(--font-heading), sans-serif; font-size: 18px; font-weight: 800; }
+.sk-warranty-points span { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+.sk-ticks li.sk-tick-warranty { font-weight: 700; color: var(--red); }
 
 /* ── sticky sub-nav ── */
 .sk-subnav { position: sticky; top: var(--sk-top, 130px); z-index: 40; background: rgba(255,255,255,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }

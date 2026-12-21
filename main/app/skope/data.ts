@@ -185,6 +185,10 @@ export const FAQS: { q: string; a: string }[] = [
     a: "Yes. The RF7 undercounter fridges and freezer are GN 1/1 compatible, and the pizza prep counters take GN 1/3 or GN 1/6 pans in the top well, with 100 mm deep GN 1/3 pans supplied.",
   },
   {
+    q: "What warranty comes with SKOPE refrigeration?",
+    a: "Every SKOPE cabinet comes with a 3 year warranty covering both parts and labour.",
+  },
+  {
     q: "How do I get a price or help choosing a model?",
     a: "Call 0203 051 0367 or send an enquiry from this page. Tell us about your venue, what you need to store and the space you have, and we'll recommend the right SKOPE model.",
   },
