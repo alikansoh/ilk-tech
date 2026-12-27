@@ -70,6 +70,9 @@ const socials = [
 const PARTNER_PHRASES = [
   "Arneg Distribution Partner",
   "True Refrigeration Distribution Partner",
+  "Scotsman Ice Distribution Partner",
+  "SKOPE Distribution Partner",
+  "Taylor Distribution Partner",
 ];
 
 const TYPE_SPEED = 48;

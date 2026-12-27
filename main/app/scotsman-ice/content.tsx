@@ -1281,7 +1281,6 @@ export default function ScotsmanIceContent() {
             In the 1950s, Scotsman Ice Systems pioneered affordable, reliable ice-making machines. More than half a
             century of research, innovation and outstanding customer service has kept them at the forefront.
           </p>
-          <p className="sc-history-today">Today, Scotsman remains the UK’s largest ice machine distributor.</p>
         </aside>
       </section>
 
@@ -2025,7 +2024,6 @@ const CSS = `
 .sc-history-kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--ice); }
 .sc-history-year { margin: 0 0 14px; font-family: var(--font-heading), sans-serif; font-size: clamp(4rem, 9vw, 6.2rem); font-weight: 800; line-height: .95; letter-spacing: -0.05em; background: linear-gradient(100deg, #ffffff 0%, #bfe7fb 45%, #7cc6ec 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sc-history-text { margin: 0 0 18px; font-size: 16px; line-height: 1.75; color: rgba(220,236,250,.82); }
-.sc-history-today { margin: 0; padding-top: 18px; border-top: 1px solid rgba(158,216,240,.2); font-size: 16px; font-weight: 700; line-height: 1.5; }
 
 /* sectors: one framed 3×3 box, as on the Arneg page, each image with a title bar */
 .sc-sectors { padding-top: 96px; }

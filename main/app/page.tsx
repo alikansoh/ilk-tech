@@ -2,6 +2,7 @@ import Image from "next/image";
 import HeroSection from "@/components/Hero";
 import LogoTicker from "@/components/logos";
 import WhoWeAre from "@/components/WhoWeAre";
+import BrandPartners from "@/components/BrandPartners";
 import OurProducts from "@/components/ourProduct";
 import HowItWorks from "@/components/HowItsWork";
 import ArnegProducts from "@/components/ProductDesc";
@@ -93,6 +94,7 @@ export default function Home() {
       <HeroSection />
         <LogoTicker />
         <WhoWeAre />
+        <BrandPartners />
         <OurProducts />
         <ArnegProducts />
         <HowItWorks />

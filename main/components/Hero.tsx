@@ -371,10 +371,11 @@ export default function HeroSection() {
             <p className="text-[14px] sm:text-[18px] lg:text-[20px] leading-[1.7] sm:leading-[1.9] text-white/60 font-light">
               <span className="text-white font-semibold">ILK Technology</span> —
               Commercial Refrigeration Supplier and{" "}
-              <span className="text-red-500 font-semibold">Arneg</span>{" "} 
-              and 
-              <span className="text-[#b3357a] font-semibold"> True</span>{" "}
-
+              <span className="text-red-500 font-semibold">Arneg</span>,{" "}
+              <span className="text-[#b3357a] font-semibold">True</span>,{" "}
+              <span className="text-[#5EB4E6] font-semibold">Scotsman</span>,{" "}
+              <span className="text-[#FF4A50] font-semibold">SKOPE</span> and{" "}
+              <span className="text-[#4DA8F0] font-semibold">Taylor</span>{" "}
               Distribution Partner here in the UK.
             </p>
           </div>

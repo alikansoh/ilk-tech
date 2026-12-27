@@ -796,7 +796,8 @@ export default function SoftServeContent() {
             ))}
           </div>
 
-          <div className="ss-show ss-reveal" key={sel.id}>
+          <div className="ss-reveal">
+          <div className="ss-show" key={sel.id}>
             <div className="ss-show-stage">
               <div className="ss-show-logo">
                 <BrandLogo brand={sel.brand} height={30} />
@@ -924,6 +925,7 @@ export default function SoftServeContent() {
                 </a>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -1523,7 +1525,7 @@ const CSS = `
 .ss-pick-tags { display: flex; gap: 5px; flex-wrap: wrap; }
 .ss-pick-tags em { font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--cream); color: var(--cocoa-2); }
 .ss-pick-tags em.is-hot { background: #FFE8D6; color: #B4520E; }
-.ss-show { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 0; background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 30px 70px rgba(42,23,17,.1); }
+.ss-show { animation: ss-fade .4s both; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 0; background: #fff; border-radius: 30px; overflow: hidden; box-shadow: 0 30px 70px rgba(42,23,17,.1); }
 .ss-show-stage { position: relative; background: radial-gradient(80% 70% at 50% 45%, #fff 0%, #FFEFF4 55%, #FDE3EB 100%); display: grid; place-items: center; padding: 70px 30px 110px; min-height: 600px; }
 .ss-show-logo { position: absolute; left: 24px; top: 22px; background: #fff; border-radius: 12px; padding: 8px 12px; box-shadow: 0 6px 18px rgba(42,23,17,.08); }
 .ss-show-photo { width: 100%; height: 100%; display: grid; place-items: center; }

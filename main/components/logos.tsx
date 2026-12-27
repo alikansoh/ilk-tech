@@ -14,6 +14,9 @@ const logos = [
     label: "True Refrigeration - Commercial Refrigeration"
   },  
   {src:"/j&E.jpeg", alt:"J&E Hall", label:"J&E Hall - Commercial Refrigeration"},
+  { src: "/scotsman/scotsman-logo.jpg", alt: "Scotsman Ice Systems", label: "Scotsman - Commercial Ice Machines" },
+  { src: "/skope/skope-logo.png", alt: "SKOPE", label: "SKOPE - Commercial Refrigeration" },
+  { src: "/soft-serve/logos/taylor.webp", alt: "Taylor", label: "Taylor - Soft Serve Machines" },
 ];
 
 export default function LogoTicker() {
@@ -54,6 +57,7 @@ export default function LogoTicker() {
             src={logo.src}
             alt={logo.alt}
             fill
+            sizes="128px"
             className="object-contain"
           />
         </div>

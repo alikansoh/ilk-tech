@@ -86,8 +86,10 @@ export default function Footer() {
               <div className="text-lg font-black tracking-wide uppercase text-red-600">
                 Arneg
                 <span className="text-white/70">
-                  {" "}
-                  And <span style={{ color: "#912963" }}>True</span>{" "}
+                  , <span style={{ color: "#912963" }}>True</span>,{" "}
+                  <span style={{ color: "#5EB4E6" }}>Scotsman</span>,{" "}
+                  <span style={{ color: "#FF4A50" }}>SKOPE</span> and{" "}
+                  <span style={{ color: "#4DA8F0" }}>Taylor</span>{" "}
                   Distribution Partner
                 </span>
                
