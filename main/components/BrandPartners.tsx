@@ -23,7 +23,7 @@ interface Brand {
   badgeSub: string;
   tags: [string, string];
   tagSub: string;
-  logo: { src: string; w: number; h: number; alt: string };
+  logo: { src: string; w: number; h: number; alt: string; height?: number };
   visual: ReactNode;
   imageLeft: boolean;
 }
@@ -60,7 +60,7 @@ const BRANDS: Brand[] = [
     badgeSub: "Distribution Partner",
     tags: ["Since the 1950s", "6 Ice Types"],
     tagSub: "Scotsman Ice",
-    logo: { src: "/scotsman/scotsman-logo.jpg", w: 320, h: 213, alt: "Scotsman" },
+    logo: { src: "/scotsman/scotsman-ice-systems-logo.png", w: 640, h: 162, alt: "Scotsman Ice Systems", height: 52 },
     visual: (
       <>
         <Image
@@ -187,7 +187,7 @@ function BrandBlock({ b }: { b: Brand }) {
           {/* text */}
           <div className={`bp-reveal bp-from-${b.imageLeft ? "right" : "left"} flex flex-col order-2 ${b.imageLeft ? "lg:order-2" : "lg:order-1"}`}>
             <div className="mb-6">
-              <Image src={b.logo.src} alt={b.logo.alt} width={Math.round((b.logo.w / b.logo.h) * 44)} height={44} className="h-11 w-auto" />
+              <Image src={b.logo.src} alt={b.logo.alt} width={Math.round((b.logo.w / b.logo.h) * (b.logo.height ?? 44))} height={b.logo.height ?? 44} style={{ height: b.logo.height ?? 44, width: "auto" }} />
             </div>
             <h2 className="text-[clamp(2rem,4.2vw,3rem)] font-black leading-[1.1] tracking-[-0.03em] uppercase mb-8">
               <span style={{ color: b.colour }}>{b.name}</span> <span className="text-[#001845]/25">{b.rest}</span>

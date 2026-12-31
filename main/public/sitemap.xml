@@ -5,35 +5,35 @@
   <!-- Homepage -->
   <url>
     <loc>https://ilktechnology.com/</loc>
-    <lastmod>2026-04-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.00</priority>
   </url>
 
   <!-- Primary site pages -->
   <url>
-    <loc>https://ilktechnology.com/about/</loc>
+    <loc>https://ilktechnology.com/about</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/contact/</loc>
+    <loc>https://ilktechnology.com/contact</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/privacy/</loc>
+    <loc>https://ilktechnology.com/privacy</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.40</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/terms/</loc>
+    <loc>https://ilktechnology.com/terms</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.40</priority>
@@ -41,7 +41,7 @@
 
   <!-- Brand / product overview -->
   <url>
-    <loc>https://ilktechnology.com/arneg/</loc>
+    <loc>https://ilktechnology.com/arneg</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
@@ -49,14 +49,36 @@
 
   <!-- True Refrigeration brand page -->
   <url>
-    <loc>https://ilktechnology.com/truerefrigeration/</loc>
+    <loc>https://ilktechnology.com/truerefrigeration</loc>
     <lastmod>2026-07-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
 
+  <!-- Scotsman, SKOPE and Taylor / Icetro distributor pages -->
   <url>
-    <loc>https://ilktechnology.com/condensing-units/</loc>
+    <loc>https://ilktechnology.com/scotsman-ice</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://ilktechnology.com/skope</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://ilktechnology.com/soft-serve</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <url>
+    <loc>https://ilktechnology.com/condensing-units</loc>
     <lastmod>2026-07-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -64,21 +86,21 @@
 
   <!-- Product detail pages discovered in repository -->
   <url>
-    <loc>https://ilktechnology.com/products/osaka-2/</loc>
+    <loc>https://ilktechnology.com/products/osaka-2</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/products/osaka-3/</loc>
+    <loc>https://ilktechnology.com/products/osaka-3</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/products/panama-3/</loc>
+    <loc>https://ilktechnology.com/products/panama-3</loc>
     <lastmod>2026-04-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
@@ -86,28 +108,28 @@
 
   <!-- Newly added product detail pages -->
   <url>
-    <loc>https://ilktechnology.com/products/panama-3-sc/</loc>
+    <loc>https://ilktechnology.com/products/panama-3-sc</loc>
     <lastmod>2026-05-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/products/osaka-3-sc/</loc>
+    <loc>https://ilktechnology.com/products/osaka-3-sc</loc>
     <lastmod>2026-05-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/products/bar-refrigeration/</loc>
+    <loc>https://ilktechnology.com/products/bar-refrigeration</loc>
     <lastmod>2026-05-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
-    <loc>https://ilktechnology.com/products/bar-refrigeration-1/</loc>
+    <loc>https://ilktechnology.com/products/bar-refrigeration-1</loc>
     <lastmod>2026-05-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>

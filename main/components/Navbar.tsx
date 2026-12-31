@@ -15,6 +15,13 @@ const products = [
   { name: "Bar Refrigeration 1", href: "/products/bar-refrigeration-1" },
 ];
 
+/* Distributor pages: Scotsman, SKOPE and Taylor / Icetro */
+const distributors = [
+  { name: "Scotsman Ice", sub: "Commercial ice machines", href: "/scotsman-ice", logo: "/scotsman/scotsman-ice-systems-logo.png", lw: 640, lh: 162, colour: "#1C3F94" },
+  { name: "SKOPE", sub: "Commercial refrigeration", href: "/skope", logo: "/skope/skope-logo.png", lw: 1200, lh: 351, colour: "#D7141B" },
+  { name: "Taylor Soft Serve", sub: "Taylor & Icetro machines", href: "/soft-serve", logo: "/soft-serve/logos/taylor.webp", lw: 300, lh: 101, colour: "#0A6EBD" },
+];
+
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
@@ -140,11 +147,25 @@ export default function Navbar() {
   const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  // Distributors dropdown (desktop) and accordion (mobile)
+  const [distClickOpen, setDistClickOpen] = useState(false);
+  const [distHovering, setDistHovering] = useState(false);
+  const [distMobileOpen, setDistMobileOpen] = useState(false);
+  const distRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname() ?? "";
   const typedText = useTypingAnimation(PARTNER_PHRASES);
 
   // Combined open state: open if hovering OR click-toggled
   const dropdownVisible = desktopDropdownOpen || isHovering;
+  const distVisible = distClickOpen || distHovering;
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (distRef.current && !distRef.current.contains(e.target as Node)) setDistClickOpen(false);
+    }
+    if (distClickOpen) document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [distClickOpen]);
 
   // Close desktop dropdown when clicking outside
   useEffect(() => {
@@ -166,6 +187,7 @@ export default function Navbar() {
     pathname === href || pathname.startsWith(href + "/");
 
   const isProductActive = products.some((p) => isProductPath(p.href));
+  const isDistActive = distributors.some((d) => isProductPath(d.href));
 
   return (
     <nav className="sticky top-0 z-50 w-full">
@@ -181,14 +203,14 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative px-5 py-[30px] text-[12px] font-bold tracking-[0.18em] uppercase transition-colors duration-200 group/link
+                  className={`nav-item relative py-[30px] text-[12px] font-bold tracking-[0.18em] uppercase transition-colors duration-200 group/link
                     ${
                       link.name === "ARNEG"
                         ? active
@@ -220,6 +242,104 @@ export default function Navbar() {
               );
             })}
 
+            {/* Distributors Dropdown — click OR hover */}
+            <div
+              ref={distRef}
+              className="relative"
+              onMouseEnter={() => setDistHovering(true)}
+              onMouseLeave={() => setDistHovering(false)}
+            >
+              <button
+                onClick={() => setDistClickOpen((prev) => !prev)}
+                aria-expanded={distVisible}
+                className={`nav-item relative flex items-center gap-1.5 py-[30px] text-[12px] font-bold tracking-[0.18em] uppercase transition-colors duration-200 group/link
+                  ${isDistActive ? "text-[#001845]" : "text-[#001845]/45 hover:text-[#001845]"}`}
+              >
+                Distributors
+                <svg
+                  className={`h-3 w-3 transition-transform duration-300 ${distVisible ? "rotate-180" : ""}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                </svg>
+                <span
+                  className={`absolute bottom-0 left-0 h-[2px] bg-red-600 transition-all duration-300
+                    ${isDistActive || distVisible ? "w-full" : "w-0 group-hover/link:w-full"}`}
+                />
+              </button>
+
+              <div
+                className={`absolute left-1/2 -translate-x-1/2 top-full mt-0 w-[340px] transition-all duration-200 ease-out
+                  ${distVisible ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-2"}`}
+              >
+                <div className="flex justify-center">
+                  <div className="h-2 w-4 overflow-hidden">
+                    <div className="mx-auto h-3 w-3 rotate-45 border-l border-t border-[#001845]/10 bg-[#001845] translate-y-1.5" />
+                  </div>
+                </div>
+                <div className="overflow-hidden border border-[#001845]/10 bg-white shadow-[0_20px_60px_rgba(0,24,69,0.16)]">
+                  <div className="bg-[#001845] px-6 py-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-[9px] font-black uppercase tracking-[0.45em] text-white/40">Distribution Partner</p>
+                      <p className="text-[13px] font-bold text-white mt-0.5">Our Distributors</p>
+                    </div>
+                    <div className="flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                      <span className="text-[10px] font-bold tracking-widest text-white/50 uppercase">
+                        {distributors.length} Brands
+                      </span>
+                    </div>
+                  </div>
+                  <div className="divide-y divide-[#001845]/6">
+                    {distributors.map((d) => {
+                      const active = isProductPath(d.href);
+                      return (
+                        <Link
+                          key={d.href}
+                          href={d.href}
+                          onClick={() => {
+                            setDistClickOpen(false);
+                            setDistHovering(false);
+                          }}
+                          className={`group/item flex items-center gap-4 px-6 py-4 transition-all duration-150 border-l-[3px]
+                            ${active ? "bg-[#001845]/[0.03]" : "border-transparent hover:bg-[#001845]/[0.025]"}`}
+                          style={active ? { borderLeftColor: d.colour } : undefined}
+                        >
+                          <span className="flex h-10 w-[92px] flex-shrink-0 items-center">
+                            <Image
+                              src={d.logo}
+                              alt=""
+                              width={Math.round((d.lw / d.lh) * 26)}
+                              height={26}
+                              className="max-w-full object-contain object-left"
+                              style={{ height: "auto", maxHeight: 26, width: "auto" }}
+                            />
+                          </span>
+                          <span className="flex-1 min-w-0">
+                            <span className="block text-[13px] font-bold tracking-wide" style={{ color: active ? d.colour : "#001845" }}>
+                              {d.name}
+                            </span>
+                            <span className="block text-[11px] text-[#001845]/45 mt-0.5">{d.sub}</span>
+                          </span>
+                          <svg
+                            className="h-3.5 w-3.5 flex-shrink-0 text-[#001845]/20 -translate-x-1 transition-all duration-200 group-hover/item:translate-x-0"
+                            style={active ? { color: d.colour } : undefined}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* Products Dropdown — click OR hover */}
             <div
               ref={dropdownRef}
@@ -229,7 +349,7 @@ export default function Navbar() {
             >
               <button
                 onClick={() => setDesktopDropdownOpen((prev) => !prev)}
-                className={`relative flex items-center gap-1.5 px-5 py-[30px] text-[12px] font-bold tracking-[0.18em] uppercase transition-colors duration-200 group/link
+                className={`nav-item relative flex items-center gap-1.5 py-[30px] text-[12px] font-bold tracking-[0.18em] uppercase transition-colors duration-200 group/link
                   ${isProductActive ? "text-[#001845]" : "text-[#001845]/45 hover:text-[#001845]"}`}
               >
                 Products
@@ -371,7 +491,7 @@ export default function Navbar() {
 
           {/* Mobile Hamburger */}
           <button
-            className="lg:hidden inline-flex items-center justify-center border border-[#001845]/15 p-2.5 text-[#001845] transition-all hover:bg-[#001845]/5 active:scale-95"
+            className="xl:hidden inline-flex items-center justify-center border border-[#001845]/15 p-2.5 text-[#001845] transition-all hover:bg-[#001845]/5 active:scale-95"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -416,6 +536,7 @@ export default function Navbar() {
         </div>
 
         <style>{`
+          .nav-item { padding-left: 0.7rem; padding-right: 0.7rem; white-space: nowrap; letter-spacing: 0.13em; }
           @keyframes navbar-blink {
             0%, 100% { opacity: 1; }
             50%       { opacity: 0; }
@@ -425,7 +546,7 @@ export default function Navbar() {
 
       {/* ════════════════ Mobile Menu ════════════════ */}
       {open && (
-        <div className="lg:hidden bg-white shadow-[0_16px_48px_rgba(0,24,69,0.12)]">
+        <div className="xl:hidden bg-white shadow-[0_16px_48px_rgba(0,24,69,0.12)]">
           <div className="h-[2px] w-full bg-gradient-to-r from-[#001845] via-red-600 to-[#001845]" />
 
           <div
@@ -477,6 +598,62 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
+
+                {/* Mobile Distributors accordion */}
+                <div>
+                  <button
+                    onClick={() => setDistMobileOpen(!distMobileOpen)}
+                    aria-expanded={distMobileOpen}
+                    className={`flex w-full items-center justify-between border-l-[2px] px-4 py-3.5 text-[12px] font-bold tracking-[0.18em] uppercase transition-all duration-200
+                      ${
+                        isDistActive
+                          ? "border-red-600 bg-[#001845]/[0.04] text-[#001845]"
+                          : "border-transparent text-[#001845]/50 hover:border-[#001845]/30 hover:bg-[#001845]/[0.02] hover:text-[#001845]"
+                      }`}
+                  >
+                    <span>Distributors</span>
+                    <svg
+                      className={`h-3.5 w-3.5 transition-transform duration-300 ${distMobileOpen ? "rotate-180" : ""}`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  {distMobileOpen && (
+                    <div className="mt-1 overflow-hidden border border-[#001845]/8 divide-y divide-[#001845]/6">
+                      {distributors.map((d) => {
+                        const active = isProductPath(d.href);
+                        return (
+                          <Link
+                            key={d.href}
+                            href={d.href}
+                            onClick={() => setOpen(false)}
+                            className={`flex items-center gap-4 px-5 py-4 transition-all ${active ? "bg-[#001845]/[0.03]" : "hover:bg-[#001845]/[0.02]"}`}
+                          >
+                            <span className="flex h-8 w-[84px] flex-shrink-0 items-center">
+                              <Image
+                                src={d.logo}
+                                alt=""
+                                width={Math.round((d.lw / d.lh) * 22)}
+                                height={22}
+                                className="max-w-full object-contain object-left"
+                                style={{ height: "auto", maxHeight: 22, width: "auto" }}
+                              />
+                            </span>
+                            <span className="flex-1 min-w-0">
+                              <span className="block text-[12px] font-bold tracking-wide" style={{ color: active ? d.colour : "#001845" }}>
+                                {d.name}
+                              </span>
+                              <span className="block text-[11px] text-[#001845]/45">{d.sub}</span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
 
                 {/* Mobile Products accordion */}
                 <div>

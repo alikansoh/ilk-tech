@@ -14,7 +14,7 @@ const logos = [
     label: "True Refrigeration - Commercial Refrigeration"
   },  
   {src:"/j&E.jpeg", alt:"J&E Hall", label:"J&E Hall - Commercial Refrigeration"},
-  { src: "/scotsman/scotsman-logo.jpg", alt: "Scotsman Ice Systems", label: "Scotsman - Commercial Ice Machines" },
+  { src: "/scotsman/scotsman-ice-systems-logo.png", alt: "Scotsman Ice Systems", label: "Scotsman - Commercial Ice Machines" },
   { src: "/skope/skope-logo.png", alt: "SKOPE", label: "SKOPE - Commercial Refrigeration" },
   { src: "/soft-serve/logos/taylor.webp", alt: "Taylor", label: "Taylor - Soft Serve Machines" },
 ];
