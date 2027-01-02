@@ -186,11 +186,18 @@ function BrandBlock({ b }: { b: Brand }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           {/* text */}
           <div className={`bp-reveal bp-from-${b.imageLeft ? "right" : "left"} flex flex-col order-2 ${b.imageLeft ? "lg:order-2" : "lg:order-1"}`}>
-            <div className="mb-6">
-              <Image src={b.logo.src} alt={b.logo.alt} width={Math.round((b.logo.w / b.logo.h) * (b.logo.height ?? 44))} height={b.logo.height ?? 44} style={{ height: b.logo.height ?? 44, width: "auto" }} />
-            </div>
-            <h2 className="text-[clamp(2rem,4.2vw,3rem)] font-black leading-[1.1] tracking-[-0.03em] uppercase mb-8">
-              <span style={{ color: b.colour }}>{b.name}</span> <span className="text-[#001845]/25">{b.rest}</span>
+            <h2 className="mb-8">
+              <span className="sr-only">{b.name} {b.rest}</span>
+              <Image
+                src={b.logo.src}
+                alt=""
+                aria-hidden
+                width={b.logo.w}
+                height={b.logo.h}
+                sizes="420px"
+                className="bp-logo"
+                style={{ width: "auto", maxWidth: "100%" }}
+              />
             </h2>
             <div className="flex items-center gap-4 mb-8">
               <div className="h-px flex-1" style={{ background: tint(0.1) }} />
@@ -322,6 +329,7 @@ export default function BrandPartners() {
         </div>
       ))}
       <style>{`
+        .bp-logo { display: block; height: clamp(72px, 8vw, 108px); }
         .bp-reveal { opacity: 0; transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
         .bp-from-left { transform: translateX(-40px); }
         .bp-from-right { transform: translateX(40px); }
