@@ -8,7 +8,7 @@ const PAGE_URL = "https://ilktechnology.com/scotsman-ice";
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
   title:
-    "Scotsman Ice Machines UK | Distributor — Gourmet, Dice, Nugget & Flake Ice Makers",
+    "Scotsman Ice Machines UK | Commercial Ice Makers",
   description:
     "ILK Technology supplies Scotsman Ice Systems across the UK: gourmet Super Cube, new square gourmet, dice, cubelet, nugget, flake and scale ice machines from 25 kg to 2,500 kg a day. R290 EcoX refrigerant and XSafe 24/7 sanitation.",
   alternates: { canonical: PAGE_URL },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "Find your ice type: gourmet, dice, cubelet, nugget, flake and scale ice makers from Scotsman, supplied across the UK by ILK Technology.",
     images: [
       {
-        url: "https://ilktechnology.com/og-default.png",
+        url: "https://ilktechnology.com/og-scotsman-ice.png",
         width: 1200,
         height: 630,
         alt: "Scotsman Ice Systems from ILK Technology",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Scotsman Ice Machines UK | ILK Technology",
     description:
       "Gourmet, dice, cubelet, nugget, flake and scale ice machines from Scotsman. 25 to 2,500 kg of ice a day.",
-    images: ["https://ilktechnology.com/og-default.png"],
+    images: ["https://ilktechnology.com/og-scotsman-ice.png"],
   },
   robots: {
     index: true,

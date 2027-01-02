@@ -6,7 +6,7 @@ import TBR48Content from "./content";
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
   title:
-    "TBR48-RISZ1 Bar Refrigerator UK | Black 2-Door Glass Bar Fridge — ILK Technology",
+    "True TBR48 2-Door Glass Bar Fridge UK",
   description:
     "ILK Technology supplies the TBR48-RISZ1-L-B-GG-2 bar refrigerator — black exterior, 2 glass swing doors, 440L capacity, R290 refrigerant, 7-year warranty. UK-wide supply.",
   alternates: {

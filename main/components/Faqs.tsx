@@ -10,7 +10,7 @@ type FAQ = {
 export default function FAQSection({
   faqs,
   className = "",
-  pageUrl = typeof window !== "undefined" ? window.location.href : "",
+  pageUrl = "https://ilktechnology.com/",
 }: {
   faqs?: FAQ[];
   className?: string;

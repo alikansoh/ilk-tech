@@ -5,7 +5,7 @@ import AboutContent from "./content";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "About Us | Commercial Refrigeration Experts Since 2005",
+  title: "About Us | Refrigeration Experts Since 2005",
   description:
     "Meet the ILK Technology team — 20+ years of commercial refrigeration expertise. Authorised UK distribution partner for Arneg, Oscartielle, Intrac and Incold. Based in Wembley, serving the whole of the UK.",
   alternates: {

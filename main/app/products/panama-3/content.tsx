@@ -899,10 +899,11 @@ export default function Panama3Page() {
           <span className="p3-eyebrow">{product.range}</span>
 
           {/* PANAMA 3 — both on one line */}
-          <div className="p3-h1-row">
+          <h1 className="p3-h1-row">
+            <span className="sr-only">Arneg </span>
             <span className="p3-h1">PANAMA</span>
             <span className="p3-h1-accent">3.</span>
-          </div>
+          </h1>
 
           <div className="p3-rule" />
           <p className="p3-tagline">{product.subtitle}</p>

@@ -8,7 +8,7 @@ const PAGE_URL = "https://ilktechnology.com/soft-serve";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "Soft Serve Ice Cream Machines UK | Taylor C152, C708 & Icetro ISI-301THP",
+  title: "Soft Serve Ice Cream Machines UK | Taylor & Icetro",
   description:
     "Taylor and Icetro soft serve ice cream machines from ILK Technology: the gravity-fed Taylor C152, the heat treatment Taylor C708 and the Icetro ISI-301THP. Specs, spec sheets and free consultations.",
   alternates: { canonical: PAGE_URL },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "Gravity and heat treatment soft serve machines from Taylor and Icetro, supplied across the UK by ILK Technology.",
     images: [
       {
-        url: "https://ilktechnology.com/og-default.png",
+        url: "https://ilktechnology.com/og-soft-serve.png",
         width: 1200,
         height: 630,
         alt: "Taylor and Icetro soft serve machines from ILK Technology",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Taylor & Icetro Soft Serve Machines | ILK Technology",
     description: "Taylor C152, Taylor C708 and Icetro ISI-301THP soft serve machines. Spec sheets and enquiries.",
-    images: ["https://ilktechnology.com/og-default.png"],
+    images: ["https://ilktechnology.com/og-soft-serve.png"],
   },
   robots: {
     index: true,

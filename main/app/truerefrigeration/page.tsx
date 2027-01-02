@@ -6,7 +6,7 @@ import TrueRefrigerationContent from "./content";
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
   title:
-    "True Refrigeration UK | Authorised Distributor — Commercial Fridges, Freezers & Prep Tables",
+    "True Refrigeration UK | Authorised Distributor",
   description:
     "ILK Technology is the authorised UK distributor for True Refrigeration. Shop undercounter fridges & freezers, pizza prep tables, sandwich/salad units, upright refrigerators, freezers and glass door merchandisers — all backed by a 7-year parts, compressor & labour warranty.",
   alternates: {

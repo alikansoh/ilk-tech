@@ -8,7 +8,7 @@ const PAGE_URL = "https://ilktechnology.com/skope";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "SKOPE Commercial Fridges & Freezers UK | ReFlex Upright, Undercounter & Pizza Prep",
+  title: "SKOPE Commercial Fridges & Freezers UK",
   description:
     "ILK Technology supplies SKOPE ReFlex commercial refrigeration across the UK: upright fridges and freezers, GN 1/1 undercounters and pizza preparation counters. 304 stainless steel, R290 natural refrigerant and the SKOPE-connect app.",
   alternates: { canonical: PAGE_URL },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "SKOPE ReFlex upright, undercounter and pizza prep refrigeration for professional kitchens, supplied across the UK by ILK Technology.",
     images: [
       {
-        url: "https://ilktechnology.com/og-default.png",
+        url: "https://ilktechnology.com/og-skope.png",
         width: 1200,
         height: 630,
         alt: "SKOPE commercial refrigeration from ILK Technology",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "SKOPE Commercial Refrigeration UK | ILK Technology",
     description:
       "SKOPE ReFlex upright fridges and freezers, undercounters and pizza prep counters. Spec sheets and enquiries.",
-    images: ["https://ilktechnology.com/og-default.png"],
+    images: ["https://ilktechnology.com/og-skope.png"],
   },
   robots: {
     index: true,

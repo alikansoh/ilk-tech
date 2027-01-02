@@ -6,7 +6,7 @@ import JEHallContent from "./content";
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
   title:
-    "J&E Hall Fusion Condensing Units UK | Hybrid & Scroll Range — ILK Technology",
+    "J&E Hall Fusion Condensing Units UK",
   description:
     "ILK Technology supplies the full J&E Hall Fusion condensing unit range — Fusion Hybrid and Fusion Scroll series, supporting A1 and A2L refrigerants (R448A/R449A). 32 model codes, Copeland scroll compressors, UK-wide supply.",
   alternates: {

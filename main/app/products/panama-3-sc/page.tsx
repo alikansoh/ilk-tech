@@ -5,7 +5,7 @@ import Panama3SCContent from "./content";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "Arneg Panama 3 SC | Vertical Open Multideck | ILK Technology",
+  title: "Arneg Panama 3 SC Open Multideck Chiller",
   description:
     "Panama 3 SC — vertical open multideck with low-energy fans, LED canopy and manual night blind. Pre-order (10 week lead time). Supplied and installed across the UK by ILK Technology.",
   alternates: { canonical: "https://ilktechnology.com/products/panama-3-sc" },

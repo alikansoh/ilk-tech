@@ -5,7 +5,7 @@ import Osaka3SCContent from "./content";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "Arneg Osaka 3 SC | Vertical Glass-Door Multideck | ILK Technology",
+  title: "Arneg Osaka 3 SC Glass-Door Multideck Fridge",
   description:
     "Osaka 3 SC — vertical glass-door multideck with advanced air system, LED door lighting, dual hinged glass doors and remote cooling. Pre-order (10 week lead time). Supplied and installed across the UK by ILK Technology.",
   alternates: { canonical: "https://ilktechnology.com/products/osaka-3-sc" },

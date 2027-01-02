@@ -837,10 +837,11 @@ export default function Osaka3Page() {
           <span className="o3-eyebrow">{product.range}</span>
 
           {/* OSAKA 3 — both on one line */}
-          <div className="o3-h1-row">
+          <h1 className="o3-h1-row">
+            <span className="sr-only">Arneg </span>
             <span className="o3-h1">OSAKA</span>
             <span className="o3-h1-accent">3.</span>
-          </div>
+          </h1>
 
           <div className="o3-rule" />
           <p className="o3-tagline">{product.subtitle}</p>

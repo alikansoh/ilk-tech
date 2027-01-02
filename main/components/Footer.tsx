@@ -8,14 +8,19 @@ const products = [
   { name: "Osaka 3 SC", href: "/products/osaka-3-sc" },
   { name: "Panama 3", href: "/products/panama-3" },
   { name: "Panama 3 SC", href: "/products/panama-3-sc" },
-  { name: "Bar Refrigeration", href: "/products/bar-refrigeration" },
-  { name: "Bar Refrigeration 1", href: "/products/bar-refrigeration-1" },
+  { name: "True TBR48 Bar Fridge", href: "/products/bar-refrigeration" },
+  { name: "True TBR32 Bar Fridge", href: "/products/bar-refrigeration-1" },
 ];
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "ARNEG", href: "/arneg" },
+  { name: "True Refrigeration", href: "/truerefrigeration" },
+  { name: "Scotsman Ice Machines", href: "/scotsman-ice" },
+  { name: "SKOPE Fridges & Freezers", href: "/skope" },
+  { name: "Soft Serve Machines", href: "/soft-serve" },
+  { name: "Condensing Units", href: "/condensing-units" },
   { name: "Contact", href: "/contact" },
 ];
 

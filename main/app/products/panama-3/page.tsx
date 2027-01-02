@@ -5,7 +5,7 @@ import Panama3Content from "./content";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "Arneg Panama 3 | Open Chiller Multideck Cabinet | ILK Technology",
+  title: "Arneg Panama 3 Open Multideck Chiller",
   description:
     "Explore the Arneg Panama 3 open chiller multideck cabinet in Anthracite Grey. Manual blind system, low-energy EC fans, LED canopy, +1 to +4°C. Widths from 1250mm to 3750mm. Supplied and installed across the UK by ILK Technology.",
   alternates: {

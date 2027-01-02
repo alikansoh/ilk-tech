@@ -44,12 +44,40 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Commercial Fridges & Refrigeration UK | ILK Technology — Arneg & True Partner",
+    default: "Commercial Refrigeration, Fridges & Ice Machines UK | ILK Technology",
     template: "%s | ILK Technology",
   },
   description:
-    "Commercial fridges, freezers and refrigeration across the UK. ILK Technology is the authorised distribution partner for Arneg and True Refrigeration, providing commercial display fridges, multideck chillers, refrigeration cabinets, cold rooms, plug-in systems, bar refrigeration, checkouts and shelving. 20+ years experience. UK-wide delivery.",
+    "UK commercial refrigeration supplier: display fridges, multidecks, freezers, bar fridges, ice machines and soft serve machines from Arneg, True, Scotsman, SKOPE and Taylor. UK-wide delivery.",
   keywords: [
+    "commercial refrigeration",
+    "commercial refrigeration supplier UK",
+    "commercial refrigeration London",
+    "refrigeration supplier near me",
+    "commercial fridge freezer",
+    "catering equipment refrigeration",
+    "ice machine UK",
+    "commercial ice machine",
+    "ice maker for bars",
+    "Scotsman ice machine",
+    "Scotsman ice machines UK",
+    "flake ice machine",
+    "nugget ice machine",
+    "soft serve machine UK",
+    "soft serve ice cream machine",
+    "Taylor soft serve",
+    "Taylor C708",
+    "Taylor C152",
+    "Icetro soft serve",
+    "SKOPE fridge",
+    "SKOPE ReFlex",
+    "SKOPE commercial refrigeration",
+    "pizza prep counter",
+    "undercounter freezer commercial",
+    "upright freezer commercial",
+    "J&E Hall condensing units",
+    "condensing units UK",
+    "cold room supplier UK",
     "Osaka 2",
     "Osaka 3",
     "Osaka 3 SC",
@@ -118,13 +146,6 @@ export const metadata: Metadata = {
     "commercial checkouts shelving",
   ],
 
-  alternates: {
-    canonical: SITE_URL,
-    languages: {
-      "en-GB": SITE_URL,
-    },
-  },
-
   authors: [{ name: "ILK Technology", url: SITE_URL }],
   creator: "ILK Technology",
   publisher: "ILK Technology",
@@ -134,15 +155,15 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "ILK Technology | Arneg & True Refrigeration UK Distribution Partner",
+    title: "ILK Technology | Commercial Refrigeration Supplier UK",
     description:
-      "Authorised UK distribution partner for Arneg and True Refrigeration, and UK distribution partner for Oscartielle, Intrac and Incold. Commercial refrigeration cabinets, cold rooms, plug-in systems, bar refrigeration, checkouts and shelving. 20+ years experience.",
+      "Distribution partner for Arneg, True Refrigeration, Scotsman Ice, SKOPE and Taylor, plus Oscartielle, Intrac, Incold and J&E Hall. Commercial fridges, freezers, multidecks, cold rooms, ice machines and soft serve machines across the UK. 20+ years experience.",
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "ILK Technology — Arneg & True Refrigeration UK Distribution Partner",
+        alt: "ILK Technology — Commercial Refrigeration Supplier UK",
         type: "image/png",
       },
     ],
@@ -160,10 +181,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-
-  verification: {
-    google: "REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_CODE",
   },
 
   applicationName: SITE_NAME,
@@ -204,7 +221,7 @@ const organizationSchema = {
   },
   image: OG_IMAGE,
   description:
-    "ILK Technology is the UK's authorised distribution partner for Arneg and True Refrigeration, and for Oscartielle, Intrac and Incold, supplying commercial refrigeration cabinets, cold rooms, plug-in systems, bar refrigeration, checkouts and shelving to retailers and food service businesses across the UK.",
+    "ILK Technology is a UK commercial refrigeration supplier and distribution partner for Arneg, True Refrigeration, Scotsman Ice Systems, SKOPE and Taylor, and for Oscartielle, Intrac, Incold and J&E Hall. It supplies commercial fridges and freezers, multideck cabinets, cold rooms, bar refrigeration, ice machines, soft serve machines, condensing units, checkouts and shelving to retailers, hospitality and food service businesses across the UK.",
   foundingDate: "2005",
   numberOfEmployees: {
     "@type": "QuantitativeValue",
@@ -277,6 +294,7 @@ const organizationSchema = {
   sameAs: [
     "https://www.linkedin.com/company/ilk-technology27/",
     "https://www.facebook.com/profile.php?id=61570825201141",
+    "https://www.instagram.com/ilktechnology",
   ],
   brand: [
     { "@type": "Brand", name: "Arneg" },
@@ -284,6 +302,11 @@ const organizationSchema = {
     { "@type": "Brand", name: "Oscartielle" },
     { "@type": "Brand", name: "Intrac" },
     { "@type": "Brand", name: "Incold" },
+    { "@type": "Brand", name: "Scotsman Ice Systems" },
+    { "@type": "Brand", name: "SKOPE" },
+    { "@type": "Brand", name: "Taylor" },
+    { "@type": "Brand", name: "Icetro" },
+    { "@type": "Brand", name: "J&E Hall" },
   ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -326,15 +349,44 @@ const organizationSchema = {
       },
       {
         "@type": "OfferCatalog",
+        name: "Commercial Ice Machines",
+        description: "Scotsman gourmet, dice, cubelet, nugget, flake and scale ice machines for bars, restaurants, hotels, healthcare and food production",
+        url: `${SITE_URL}/scotsman-ice`,
+      },
+      {
+        "@type": "OfferCatalog",
+        name: "SKOPE Commercial Fridges & Freezers",
+        description: "SKOPE ReFlex upright and undercounter fridges and freezers and pizza preparation counters",
+        url: `${SITE_URL}/skope`,
+      },
+      {
+        "@type": "OfferCatalog",
+        name: "Soft Serve Ice Cream Machines",
+        description: "Taylor C152 and C708 and Icetro ISI-301THP soft serve ice cream machines",
+        url: `${SITE_URL}/soft-serve`,
+      },
+      {
+        "@type": "OfferCatalog",
+        name: "Condensing Units",
+        description: "J&E Hall Fusion Hybrid and Fusion Scroll condensing units",
+        url: `${SITE_URL}/condensing-units`,
+      },
+      {
+        "@type": "OfferCatalog",
         name: "Checkouts & Shelving",
         description: "Retail checkout counters and shelving systems",
       },
     ],
   },
-  areaServed: {
-    "@type": "Country",
-    name: "United Kingdom",
-  },
+  areaServed: [
+    { "@type": "Country", name: "United Kingdom" },
+    { "@type": "City", name: "London" },
+    { "@type": "City", name: "Birmingham" },
+    { "@type": "City", name: "Manchester" },
+    { "@type": "City", name: "Leeds" },
+    { "@type": "City", name: "Glasgow" },
+    { "@type": "City", name: "Bristol" },
+  ],
   knowsAbout: [
     "Commercial Refrigeration",
     "Commercial Fridges",
@@ -346,6 +398,11 @@ const organizationSchema = {
     "Bar Refrigeration",
     "Arneg Products",
     "True Refrigeration Products",
+    "Commercial Ice Machines",
+    "Scotsman Ice Machines",
+    "SKOPE Refrigeration",
+    "Soft Serve Ice Cream Machines",
+    "Condensing Units",
     "Retail Fit-out",
   ],
 };
@@ -356,16 +413,8 @@ const websiteSchema = {
   "@id": `${SITE_URL}/#website`,
   url: SITE_URL,
   name: "ILK Technology",
-  description: "UK Commercial Refrigeration Supplier and Authorised Distribution Partner for Arneg and True Refrigeration",
+  description: "UK commercial refrigeration supplier and distribution partner for Arneg, True Refrigeration, Scotsman Ice, SKOPE and Taylor",
   publisher: { "@id": `${SITE_URL}/#organization` },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/products?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
   inLanguage: "en-GB",
 };
 
@@ -393,9 +442,9 @@ export default function RootLayout({
         <meta name="ICBM"          content="51.5654417, -0.3055085" />
 
         {/* Dublin Core meta */}
-        <meta name="DC.title"       content="ILK Technology — Arneg & True Refrigeration UK Distribution Partner" />
-        <meta name="DC.description" content="Authorised UK distribution partner for Arneg and True Refrigeration, and for Oscartielle, Intrac and Incold. 20+ years experience in commercial refrigeration." />
-        <meta name="DC.subject"     content="Commercial Refrigeration, Arneg, True Refrigeration, Retail Equipment, Cold Rooms, Bar Refrigeration" />
+        <meta name="DC.title"       content="ILK Technology — Commercial Refrigeration Supplier UK" />
+        <meta name="DC.description" content="UK distribution partner for Arneg, True Refrigeration, Scotsman Ice, SKOPE and Taylor. 20+ years experience in commercial refrigeration." />
+        <meta name="DC.subject"     content="Commercial Refrigeration, Arneg, True Refrigeration, Scotsman Ice Machines, SKOPE, Soft Serve Machines, Cold Rooms, Bar Refrigeration" />
         <meta name="DC.language"    content="en-GB" />
         <meta name="DC.coverage"    content="United Kingdom" />
         <meta name="DC.publisher"   content="ILK Technology Ltd" />

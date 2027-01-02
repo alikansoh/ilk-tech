@@ -5,7 +5,7 @@ import BrandsContent from "./content";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "Our Brands | Arneg, Oscartielle, Intrac & Incold UK Distributor",
+  title: "Arneg UK Distributor | Oscartielle, Intrac & Incold",
   description:
     "ILK Technology is the authorised UK distribution partner for Arneg, Oscartielle, Intrac and Incold. Browse our full brand portfolio of commercial refrigeration cabinets, cold rooms, retail shelving and checkouts.",
   alternates: {

@@ -973,10 +973,11 @@ export default function Osaka3SCPage() {
         {/* Text panel */}
         <div className="o3sc-hero-txt">
           <span className="o3sc-eyebrow">{product.range}</span>
-          <div className="o3sc-h1-row">
+          <h1 className="o3sc-h1-row">
+            <span className="sr-only">Arneg </span>
             <span className="o3sc-h1">OSAKA 3</span>
             <span className="o3sc-h1-accent">SC.</span>
-          </div>
+          </h1>
           <div className="o3sc-rule" />
           <p className="o3sc-tagline">{product.subtitle}</p>
 

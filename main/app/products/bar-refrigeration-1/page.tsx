@@ -6,7 +6,7 @@ import TBR32Content from "./content";
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
   title:
-    "TBR32-RISZ1 Bar Refrigerator UK | Black 1-Door Glass Bar Fridge — ILK Technology",
+    "True TBR32 1-Door Glass Bar Fridge UK",
   description:
     "ILK Technology supplies the TBR32-RISZ1-L-B-G-2 bar refrigerator — black exterior, 1 glass swing door, 290L capacity, R290 refrigerant, 7-year warranty. UK-wide supply.",
   alternates: {

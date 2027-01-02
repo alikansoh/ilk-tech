@@ -448,10 +448,11 @@ export default function Osaka2Page() {
           <span className="o2-eyebrow">{product.range}</span>
 
           {/* OSAKA 2 — both on one line */}
-          <div className="o2-h1-row">
+          <h1 className="o2-h1-row">
+            <span className="sr-only">Arneg </span>
             <span className="o2-h1">OSAKA</span>
             <span className="o2-h1-accent">2.</span>
-          </div>
+          </h1>
 
           <div className="o2-rule" />
           <p className="o2-tagline">{product.subtitle}</p>

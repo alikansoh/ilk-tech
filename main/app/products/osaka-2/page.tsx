@@ -5,7 +5,7 @@ import Osaka2Content from "./content";
    SEO METADATA
 ───────────────────────────────────────────── */
 export const metadata: Metadata = {
-  title: "Arneg Osaka 2 | Remote Multideck Refrigeration Cabinet | ILK Technology",
+  title: "Arneg Osaka 2 Remote Multideck Fridge",
   description:
     "Explore the Arneg Osaka 2 remote multideck refrigeration cabinet in Elegant White. Dual-glass doors, LED canopy, multiplexed compatibility, +1 to +4°C. Widths from 1250mm to 3750mm. Supplied and installed across the UK by ILK Technology.",
   alternates: {

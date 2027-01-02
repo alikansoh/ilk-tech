@@ -962,10 +962,11 @@ export default function Panama3SCPage() {
         {/* Text panel */}
         <div className="p3sc-hero-txt">
           <span className="p3sc-eyebrow">{product.range}</span>
-          <div className="p3sc-h1-row">
+          <h1 className="p3sc-h1-row">
+            <span className="sr-only">Arneg </span>
             <span className="p3sc-h1">PANAMA 3</span>
             <span className="p3sc-h1-accent">SC.</span>
-          </div>
+          </h1>
           <div className="p3sc-rule" />
           <p className="p3sc-tagline">{product.subtitle}</p>
 
